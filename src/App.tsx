@@ -38,6 +38,44 @@ const homeRestaurants = [
   { id: "sua", name: "카페수아", image: "./assets/home/restaurants/sua.png", keywords: "시그니처 카페수아 볶음밥 오리지널 타코야끼 타코야키 타코 카페", alt: "카페수아, 별점 5.0, 시그니처 볶음밥 8,000원, 오리지널 타코야끼 6,000원" },
   { id: "third", name: "어묵우동 · 왕돈까스", image: "./assets/home/restaurants/third.png", keywords: "삼진어묵 어묵우동 우동 왕돈까스 돈가스 돈카츠 돈까스", alt: "삼진어묵 어묵우동 10,000원, 왕돈까스 13,000원" },
 ];
+const SALE_DURATION = 14 * 60 + 47;
+function getSaleDeadline() {
+  try {
+    const saved = localStorage.getItem("green-campus-sale-deadline-v1");
+    if (saved !== null && Number.isFinite(Number(saved)) && Number(saved) > 0) return Number(saved);
+    const end = Date.now() + SALE_DURATION * 1000;
+    localStorage.setItem("green-campus-sale-deadline-v1", String(end));
+    return end;
+  } catch { return Date.now() + SALE_DURATION * 1000; }
+}
+function useSaleCountdown() {
+  const [deadline] = useState(getSaleDeadline);
+  const calculate = () => Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  const [seconds, setSeconds] = useState(calculate);
+  useEffect(() => {
+    const sync = () => setSeconds(calculate());
+    sync();
+    const id = window.setInterval(sync, 250);
+    window.addEventListener("focus", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => { window.clearInterval(id); window.removeEventListener("focus", sync); document.removeEventListener("visibilitychange", sync); };
+  }, [deadline]);
+  return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+}
+// Lift the artwork rather than moving the hit target, so taps remain reliable.
+function liftTappedIcon(target: EventTarget | null) {
+  if (!(target instanceof Element) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const button = target.closest<HTMLButtonElement>("button.baemin-category, button.baemin-store, button.campus-lift-icon, .app-bottom-nav button, button.header-action, .baemin-deal-card button");
+  if (!button || button.disabled) return;
+  const art = button.querySelector<HTMLElement>(".baemin-category-art, .campus-icon-art, :scope > img, :scope > span:first-child, :scope > svg") || button;
+  art.getAnimations?.().forEach(animation => animation.cancel());
+  art.animate?.([{ transform: "translateY(0) scale(1)" }, { transform: "translateY(-5px) scale(1.045)", offset: .36 }, { transform: "translateY(-1px) scale(1.01)", offset: .76 }, { transform: "translateY(0) scale(1)" }], { duration: 300, easing: "cubic-bezier(.2,.7,.25,1)" });
+}
+function afterIconLift(action: () => void) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) action();
+  else window.setTimeout(action, 170);
+}
+
 const normalizeHomeSearch = (text: string) => text.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
 
 function HomeRestaurantList({ query }: { query: string }) {
@@ -1431,11 +1469,13 @@ function CampusPullRefresh({ disabled = false, onRefresh }: { disabled?: boolean
     let pulling = false, busy = false, distance = 0, height = 0, x = -86;
     let frame = 0;
     const threshold = 94;
+    let tiltAngle = 0;
     const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
     const draw = (h: number, px: number, bob = 0, tilt = 0) => {
-      height = h; x = px;
+      height = h; x = px; tiltAngle = tilt;
       strip.style.height = `${Math.max(0, h)}px`;
-      rider.style.transform = `translate3d(${px}px,${bob}px,0) rotate(${tilt}deg)`;
+      rider.style.transform = `translate3d(${px}px,${(h - 64) / 2 + bob}px,0) rotate(${tilt}deg)`;
+      rider.style.opacity = String(clamp(h / 34, 0, 1));
     };
     const setPhase = (phase: string, message: string) => {
       strip.dataset.phase = phase;
@@ -1458,21 +1498,25 @@ function CampusPullRefresh({ disabled = false, onRefresh }: { disabled?: boolean
     const settle = () => {
       const h = height, from = x;
       busy = true;
-      animate(210, t => draw(h * (1 - t), from), reset);
+      const initialTilt = tiltAngle;
+      animate(260, t => { const e = 1 - Math.pow(1-t, 3); draw(h * (1-e), from - 28*e, 0, initialTilt * (1-e)); }, reset);
     };
     const run = () => {
       busy = true;
       const h = height, from = x;
-      const target = scroller.clientWidth + 15;
+      const target = scroller.clientWidth + 100;
+      const initialTilt = tiltAngle;
       setPhase("boost", "새로고침 중");
-      animate(940, t => {
-        const travel = t * t * (3 - 2 * t);
-        draw(h + (94 - h) * Math.min(t * 5, 1), from + (target - from) * travel, -Math.sin(Math.PI * t) * 7, 0);
+      animate(1120, t => {
+        // Continuous acceleration, a small board lift, then a smooth collapse.
+        const travel = .20*t + .80*t*t;
+        const rise = 1 - Math.pow(1 - clamp(t / .23, 0, 1), 3);
+        const close = clamp((t - .76) / .24, 0, 1);
+        const closeEase = close*close*(3-2*close);
+        draw((h + (80 - h)*rise)*(1-closeEase), from+(target-from)*travel, -Math.sin(Math.PI*t)*4, initialTilt*(1-rise) - Math.sin(Math.PI*t)*2);
       }, () => {
         callbackRef.current?.();
-        setPhase("done", "새로고침 완료");
-        const lastHeight = height;
-        animate(240, t => draw(lastHeight * (1 - t), target), reset);
+        reset();
       });
     };
     const isExcluded = (target: EventTarget | null) => target instanceof Element && !!target.closest('input, textarea, select, [contenteditable=true], [role=dialog], .baemin-menu-tabs, .baemin-store-list, .baemin-deal-list');
@@ -1496,9 +1540,10 @@ function CampusPullRefresh({ disabled = false, onRefresh }: { disabled?: boolean
       }
       if (event.cancelable) event.preventDefault();
       distance = Math.max(0, dy);
-      const h = Math.min(104, distance * .72);
+      const h = 86 * (1 - Math.exp(-distance / 58));
       const progress = clamp(distance / threshold, 0, 1);
-      draw(h, -78 + (scroller.clientWidth * .35 + 34) * progress, Math.sin(progress * Math.PI) * -3);
+      const eased = progress * (2 - progress);
+      draw(h, -86 + (scroller.clientWidth * .30 + 86) * eased, -Math.sin(progress * Math.PI) * 2, -progress * 2);
       setPhase(distance >= threshold ? "ready" : "pull", distance >= threshold ? "놓으면 새로고침" : "당겨서 새로고침");
     };
     const end = () => {
@@ -1579,10 +1624,10 @@ function CampusDashboard({ dormitory }: { dormitory: string }) {
             <img src={campusDashboardImages.sprout} alt="" className="h-[17px] w-[19px] object-contain" />
           </div>
           <div className="flex items-center gap-3">
-            <button type="button" aria-label="알림" onClick={() => showPlaceholder("알림")} className="relative grid size-8 place-items-center text-[#25292a]">
+            <button type="button" aria-label="알림" onClick={() => showPlaceholder("알림")} className="campus-lift-icon relative grid size-8 place-items-center text-[#25292a]">
               <Bell size={23} strokeWidth={1.8} /><span className="absolute right-0 top-0 size-1.5 rounded-full bg-[#ed3998]" />
             </button>
-            <button type="button" aria-label="장바구니" onClick={() => showPlaceholder("장바구니")} className="grid size-8 place-items-center text-[#25292a]"><ShoppingCart size={23} strokeWidth={1.8}/></button>
+            <button type="button" aria-label="장바구니" onClick={() => showPlaceholder("장바구니")} className="campus-lift-icon grid size-8 place-items-center text-[#25292a]"><ShoppingCart size={23} strokeWidth={1.8}/></button>
           </div>
         </header>
         <section className="mx-[8%] mt-2 flex min-h-[104px] items-center gap-[3%] rounded-[22px] bg-[#e6fff8] p-[7px]">
@@ -1608,8 +1653,8 @@ function CampusDashboard({ dormitory }: { dormitory: string }) {
         </section>
         <section aria-label="그린캠퍼스 메뉴" className="mx-[8%] mt-3 grid grid-cols-5 gap-[6px]">
           {shortcuts.map((item,index) => (
-            <button key={item.label} type="button" aria-label={item.label} onClick={() => item.label === "반납" ? setReturnOpen(Math.random() < 0.5 ? "waiting" : "complete") : item.label === "랭킹" ? setRankingOpen(true) : item.label === "채팅" ? setChatOpen(true) : item.label === "보기" ? setLoungeOpen(true) : item.label === "미니게임" ? setGameOpen(true) : showPlaceholder(item.label)} className="flex min-w-0 flex-col items-center gap-1.5">
-              <span className="relative grid aspect-square w-full min-w-0 place-items-center rounded-[18px] bg-[#f4f6f6]">
+            <button key={item.label} type="button" aria-label={item.label} onClick={() => afterIconLift(() => item.label === "반납" ? setReturnOpen(Math.random() < 0.5 ? "waiting" : "complete") : item.label === "랭킹" ? setRankingOpen(true) : item.label === "채팅" ? setChatOpen(true) : item.label === "보기" ? setLoungeOpen(true) : item.label === "미니게임" ? setGameOpen(true) : showPlaceholder(item.label))} className="campus-lift-icon flex min-w-0 flex-col items-center gap-1.5">
+              <span className="campus-icon-art relative grid aspect-square w-full min-w-0 place-items-center rounded-[18px] bg-[#f4f6f6]">
                 <img src={item.image} alt="" className="h-[72%] w-[76%] object-contain"/>
                 {index === 0 && <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#aaa] bg-white px-1 text-[7px] font-bold leading-tight text-red-600">{time}</span>}
               </span>
@@ -1677,6 +1722,7 @@ export default function App() {
       root.style.removeProperty("--app-offset-top");
     };
   }, []);
+  const saleTime = useSaleCountdown();
   const [query, setQuery] = useState("");
   const [activeTab, setActiveTab] = useState("홈");
   const [activeMenu, setActiveMenu] = useState("음식배달");
@@ -1697,7 +1743,7 @@ export default function App() {
   };
 
   return (
-    <div className="h-full w-full overflow-hidden bg-[#f5f6f7] text-[#17191b]">
+    <div onClickCapture={event => liftTappedIcon(event.target)} className="h-full w-full overflow-hidden bg-[#f5f6f7] text-[#17191b]">
       {activeTab === "그린캠퍼스" ? (
         campusView === "dashboard" ? (
           <CampusDashboard dormitory={dormitory} />
@@ -1783,7 +1829,7 @@ export default function App() {
               <div className="baemin-category-grid">
                 {foodCategories.map((label, i) => (
                   <button type="button" key={label} className="baemin-category">
-                    <span className="baemin-category-art"><img className={i === 6 ? "has-timer" : ""} src={`./assets/home/category-${i}.png`} alt="" draggable={false}/></span>
+                    <span className="baemin-category-art"><img className={i === 6 ? "has-timer" : ""} src={`./assets/home/category-${i}.png`} alt="" draggable={false}/>{i === 6 && <span className="baemin-category-clock" aria-hidden="true">{saleTime}</span>}</span>
                     <span className="baemin-category-label">{label}</span>
                   </button>
                 ))}
@@ -1802,7 +1848,7 @@ export default function App() {
             </section>
             <section className="baemin-deals">
               <div className="baemin-sale-heading">
-                <span className="baemin-sale-clock" aria-label="14분 47초"><b>1</b><b>4</b><span>:</span><b>4</b><b>7</b></span>
+                <span className="baemin-sale-clock" aria-label={`남은 시간 ${saleTime.slice(0,2)}분 ${saleTime.slice(3)}초`}>{saleTime.split("").map((digit, index) => digit === ":" ? <span key={index}>:</span> : <b key={index}>{digit}</b>)}</span>
                 <h2>어?! 타임세일 떴다</h2><Info size={15} color="#aeb3b4"/>
               </div>
               <div className="baemin-deal-list scrollbar-none">
@@ -1832,7 +1878,7 @@ export default function App() {
               <button
                 key={label}
                 disabled={!interactive}
-                onClick={interactive ? () => setActiveTab(label) : undefined}
+                onClick={interactive ? () => afterIconLift(() => setActiveTab(label)) : undefined}
                 className={`flex h-full min-w-0 flex-col items-center gap-1 py-1 text-[9px] font-bold disabled:cursor-default sm:text-[11px] ${
                   label === "그린캠퍼스"
                     ? "text-[#16aa62]"
