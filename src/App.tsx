@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Bell,
   Camera,
@@ -31,6 +31,38 @@ const deals = [
   { title: "인기 메뉴 특가", shop: "카페수아", price: "8,000원", image: "./assets/home/deal-1.jpg" },
   { title: "든든한 한 끼", shop: "왕돈까스", price: "13,000원", image: "./assets/home/deal-2.jpg" },
 ];
+
+// Restaurant artwork is cropped from the supplied home-list reference.
+const homeRestaurants = [
+  { id: "smile", name: "스마일김치볶음밥", image: "./assets/home/restaurants/smile.png", keywords: "불맛가득 대패삼겹 대패삼겹살 비엔나소시지 김치 볶음밥 덮밥 한그릇", alt: "스마일김치볶음밥, 별점 4.9, 대패삼겹 김치볶음밥 12,000원, 비엔나소시지 김치볶음밥 10,000원" },
+  { id: "sua", name: "카페수아", image: "./assets/home/restaurants/sua.png", keywords: "시그니처 카페수아 볶음밥 오리지널 타코야끼 타코야키 타코 카페", alt: "카페수아, 별점 5.0, 시그니처 볶음밥 8,000원, 오리지널 타코야끼 6,000원" },
+  { id: "third", name: "어묵우동 · 왕돈까스", image: "./assets/home/restaurants/third.png", keywords: "삼진어묵 어묵우동 우동 왕돈까스 돈가스 돈카츠 돈까스", alt: "삼진어묵 어묵우동 10,000원, 왕돈까스 13,000원" },
+];
+const normalizeHomeSearch = (text: string) => text.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+
+function HomeRestaurantList({ query }: { query: string }) {
+  const normalized = normalizeHomeSearch(query);
+  const results = homeRestaurants.filter(item =>
+    normalizeHomeSearch(`${item.name} ${item.keywords}`).includes(normalized)
+  );
+  return (
+    <section id="home-restaurant-list" className="baemin-restaurant-section" aria-label="가게 목록">
+      <div className="baemin-restaurant-heading">
+        <h2>{normalized ? "검색 결과" : "가게 리스트"}</h2>
+        {normalized && <span role="status" aria-live="polite">{results.length}개</span>}
+      </div>
+      {results.length ? (
+        <div className="baemin-restaurant-list">
+          {results.map(item => (
+            <article key={item.id} className="baemin-restaurant-card" aria-label={item.name}>
+              <img src={item.image} alt={item.alt} loading="lazy" decoding="async" draggable={false}/>
+            </article>
+          ))}
+        </div>
+      ) : <p className="baemin-empty" role="status">“{query.trim()}” 검색 결과가 없어요.<br/><span>다른 가게나 메뉴를 검색해보세요.</span></p>}
+    </section>
+  );
+}
 
 const navItems = [
   { label: "홈", icon: Home },
@@ -1537,15 +1569,8 @@ export default function App() {
   const [alreadyVerified, setAlreadyVerified] = useState(false);
   const [dormitory, setDormitory] = useState(() => readCampusStorage("green-campus-dormitory"));
 
-  const filteredDeals = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    if (!normalized) return deals;
-    return deals.filter(
-      (deal) =>
-        deal.title.toLowerCase().includes(normalized) ||
-        deal.shop.toLowerCase().includes(normalized),
-    );
-  }, [query]);
+  const homeSearchRef = useRef<HTMLInputElement>(null);
+  const isHomeSearching = normalizeHomeSearch(query).length > 0;
 
   const toggleLiked = (index: number) => {
     setLikedDeals((current) =>
@@ -1609,10 +1634,12 @@ export default function App() {
                 <button type="button" className="header-action" aria-label="장바구니"><ShoppingCart size={24} strokeWidth={2.3}/></button>
               </div>
             </div>
-            <label className="baemin-search">
-              <input value={query} onChange={event => setQuery(event.target.value)} placeholder="덮밥? 볶음밥?" aria-label="메뉴 검색" />
-              <Search size={23} strokeWidth={2.4}/>
-            </label>
+            <form className="baemin-search" role="search" onSubmit={event => { event.preventDefault(); homeSearchRef.current?.blur(); }}>
+              <input ref={homeSearchRef} type="text" enterKeyHint="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="덮밥? 볶음밥?" aria-label="가게 또는 메뉴 검색" autoComplete="off" />
+              {query && <button type="button" className="baemin-search-clear" aria-label="검색어 지우기" onClick={() => { setQuery(""); homeSearchRef.current?.focus(); }}><X size={17}/></button>}
+              <button type="submit" className="baemin-search-submit" aria-label="검색"><Search size={23} strokeWidth={2.4}/></button>
+            </form>
+            {!isHomeSearching && <>
             <section className="baemin-promotion">
               <div className="baemin-promo-copy">
                 <p>배민클럽만 받는 혜택!<br/><span>쿠폰팩 + 배달팁 0원</span></p>
@@ -1621,8 +1648,10 @@ export default function App() {
               <img src="./assets/home/coupon.png" alt="쿠폰과 선물 상자" className="baemin-coupon" />
             </section>
             <div className="baemin-pagination" aria-hidden="true"><span/><span/></div>
+            </>}
           </header>
           <main>
+            {!isHomeSearching && <>
             <section className="baemin-categories">
               <div className="baemin-menu-tabs scrollbar-none">
                 {["음식배달", "픽업", "장보기·쇼핑", "선물하기", "혜택모아보기"].map(menu => (
@@ -1640,7 +1669,7 @@ export default function App() {
                   </button>
                 ))}
               </div>
-              <button type="button" className="baemin-more">음식배달에서 더보기 <ChevronRight size={19}/></button>
+              <button type="button" className="baemin-more" onClick={() => document.getElementById("home-restaurant-list")?.scrollIntoView({ behavior: "smooth", block: "start" })}>음식배달에서 더보기 <ChevronRight size={19}/></button>
             </section>
             <section className="baemin-store-section" aria-label="편의점 목록">
               <div className="baemin-store-list scrollbar-none">
@@ -1657,8 +1686,8 @@ export default function App() {
                 <span className="baemin-sale-clock" aria-label="14분 47초"><b>1</b><b>4</b><span>:</span><b>4</b><b>7</b></span>
                 <h2>어?! 타임세일 떴다</h2><Info size={15} color="#aeb3b4"/>
               </div>
-              {filteredDeals.length ? <div className="baemin-deal-list scrollbar-none">
-                {filteredDeals.map(deal => {
+              <div className="baemin-deal-list scrollbar-none">
+                {deals.map(deal => {
                   const index = deals.indexOf(deal);
                   return <article key={deal.shop} className="baemin-deal-card">
                     <p>{deal.title}</p><img src={deal.image} alt={deal.shop}/>
@@ -1666,8 +1695,10 @@ export default function App() {
                     <button type="button" onClick={() => toggleLiked(index)} aria-label={`${deal.shop} 찜하기`}><Heart size={17} color={likedDeals.includes(index) ? "#ff4768" : "#4d4d4d"} fill={likedDeals.includes(index) ? "#ff4768" : "none"}/></button>
                   </article>;
                 })}
-              </div> : <p className="baemin-empty">“{query}” 검색 결과가 없어요.</p>}
+              </div>
             </section>
+            </>}
+            <HomeRestaurantList query={query}/>
           </main>
         </div>
       )}

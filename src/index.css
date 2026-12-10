@@ -311,3 +311,18 @@ html, body { margin: 0; min-width: 0; width: 100%; height: 100%; overflow: hidde
 .baemin-floating-nav button > span:first-child { height:23px; }
 .baemin-floating-nav button > span:first-child svg { width:23px; height:23px; }
 @media(max-width:350px) { .baemin-home { --home-pad:12px; } .baemin-category-grid { column-gap:5px; } .baemin-promo-copy p { font-size:14px; } .baemin-menu-tabs { gap:9px; } }
+
+
+/* Home restaurant list: share the existing vertical page scroll, never nest another scroller. */
+.baemin-restaurant-section { margin-top:8px; background:#fff; padding:16px 0 18px; scroll-margin-top:8px; }
+.baemin-restaurant-heading { display:flex; align-items:center; justify-content:space-between; padding:0 var(--home-pad) 12px; gap:8px; }
+.baemin-restaurant-heading h2 { font-size:clamp(17px,4.6vw,22px); font-weight:850; letter-spacing:-.04em; }
+.baemin-restaurant-heading > span { color:#777; font-size:13px; }
+.baemin-restaurant-list { display:flex; flex-direction:column; gap:0; }
+.baemin-restaurant-card { width:100%; min-width:0; overflow:hidden; background:white; padding:0 0 12px; }
+.baemin-restaurant-card + .baemin-restaurant-card { padding-top:12px; border-top:1px solid #eef0f1; }
+.baemin-restaurant-card img { display:block; width:100%; height:auto; user-select:none; }
+.baemin-search button { display:grid; place-items:center; flex-shrink:0; background:transparent; border:0; padding:0; }
+.baemin-search-submit { width:28px; height:36px; }
+.baemin-search-clear { width:25px; height:32px; color:#777; }
+.baemin-empty span { display:inline-block; margin-top:7px; color:#888; font-size:13px; }
