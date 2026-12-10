@@ -1414,6 +1414,123 @@ function CampusMenuGameScreen({ dormitory, onClose, onOrder }: { dormitory: stri
   </section>;
 }
 
+/** Pull-to-refresh for the two main scroll containers. No page reload or state loss. */
+function CampusPullRefresh({ disabled = false, onRefresh }: { disabled?: boolean; onRefresh?: () => void }) {
+  const stripRef = useRef<HTMLDivElement>(null);
+  const riderRef = useRef<HTMLDivElement>(null);
+  const liveRef = useRef<HTMLSpanElement>(null);
+  const callbackRef = useRef(onRefresh);
+  callbackRef.current = onRefresh;
+  useEffect(() => {
+    const strip = stripRef.current;
+    const rider = riderRef.current;
+    const live = liveRef.current;
+    const scroller = strip?.parentElement;
+    if (!strip || !rider || !live || !scroller || disabled) return;
+    let start: { x: number; y: number; id: number } | null = null;
+    let pulling = false, busy = false, distance = 0, height = 0, x = -86;
+    let frame = 0;
+    const threshold = 94;
+    const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
+    const draw = (h: number, px: number, bob = 0, tilt = 0) => {
+      height = h; x = px;
+      strip.style.height = `${Math.max(0, h)}px`;
+      rider.style.transform = `translate3d(${px}px,${bob}px,0) rotate(${tilt}deg)`;
+    };
+    const setPhase = (phase: string, message: string) => {
+      strip.dataset.phase = phase;
+      live.textContent = message;
+    };
+    const animate = (duration: number, step: (t: number) => void, finish: () => void) => {
+      cancelAnimationFrame(frame);
+      const begin = performance.now();
+      const tick = (now: number) => {
+        const t = clamp((now - begin) / duration, 0, 1);
+        step(t);
+        if (t < 1) frame = requestAnimationFrame(tick); else finish();
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    const reset = () => {
+      draw(0, -86); busy = false; pulling = false; distance = 0;
+      setPhase("idle", "");
+    };
+    const settle = () => {
+      const h = height, from = x;
+      busy = true;
+      animate(210, t => draw(h * (1 - t), from), reset);
+    };
+    const run = () => {
+      busy = true;
+      const h = height, from = x;
+      const target = scroller.clientWidth + 15;
+      setPhase("boost", "새로고침 중");
+      animate(940, t => {
+        const travel = t * t * (3 - 2 * t);
+        draw(h + (94 - h) * Math.min(t * 5, 1), from + (target - from) * travel, -Math.sin(Math.PI * t) * 7, 0);
+      }, () => {
+        callbackRef.current?.();
+        setPhase("done", "새로고침 완료");
+        const lastHeight = height;
+        animate(240, t => draw(lastHeight * (1 - t), target), reset);
+      });
+    };
+    const isExcluded = (target: EventTarget | null) => target instanceof Element && !!target.closest('input, textarea, select, [contenteditable=true], [role=dialog], .baemin-menu-tabs, .baemin-store-list, .baemin-deal-list');
+    const begin = (event: TouchEvent) => {
+      if (busy || event.touches.length !== 1 || scroller.scrollTop > 1 || scroller.closest('[inert]') || isExcluded(event.target)) { start = null; return; }
+      const touch = event.touches[0];
+      start = { x: touch.clientX, y: touch.clientY, id: touch.identifier };
+      pulling = false; distance = 0;
+    };
+    const move = (event: TouchEvent) => {
+      if (!start || busy) return;
+      if (event.touches.length !== 1) { start = null; if (pulling) settle(); return; }
+      const touch = event.touches[0];
+      if (touch.identifier !== start.id) return;
+      const dy = touch.clientY - start.y, dx = touch.clientX - start.x;
+      if (!pulling) {
+        if (dy < -6 || Math.abs(dx) > 10 && Math.abs(dx) > dy) { start = null; return; }
+        if (dy < 7) return;
+        if (scroller.scrollTop > 1 || !event.cancelable) { start = null; return; }
+        pulling = true;
+      }
+      if (event.cancelable) event.preventDefault();
+      distance = Math.max(0, dy);
+      const h = Math.min(104, distance * .72);
+      const progress = clamp(distance / threshold, 0, 1);
+      draw(h, -78 + (scroller.clientWidth * .35 + 34) * progress, Math.sin(progress * Math.PI) * -3);
+      setPhase(distance >= threshold ? "ready" : "pull", distance >= threshold ? "놓으면 새로고침" : "당겨서 새로고침");
+    };
+    const end = () => {
+      start = null;
+      if (!pulling || busy) return;
+      pulling = false;
+      if (distance >= threshold) run(); else settle();
+    };
+    const cancel = () => { start = null; if (pulling && !busy) { pulling = false; settle(); } };
+    scroller.addEventListener("touchstart", begin, { passive: true });
+    scroller.addEventListener("touchmove", move, { passive: false });
+    scroller.addEventListener("touchend", end, { passive: true });
+    scroller.addEventListener("touchcancel", cancel, { passive: true });
+    reset();
+    return () => {
+      cancelAnimationFrame(frame);
+      scroller.removeEventListener("touchstart", begin);
+      scroller.removeEventListener("touchmove", move);
+      scroller.removeEventListener("touchend", end);
+      scroller.removeEventListener("touchcancel", cancel);
+      reset();
+    };
+  }, [disabled]);
+  return <div className="campus-pull-refresh" ref={stripRef} data-phase="idle">
+    <div className="campus-refresh-rider" ref={riderRef} aria-hidden="true">
+      <img className="campus-refresh-ride" src="./assets/refresh/ride.png" alt="" draggable={false} />
+      <img className="campus-refresh-boost" src="./assets/refresh/boost.png" alt="" draggable={false} />
+    </div>
+    <span ref={liveRef} className="campus-refresh-status" role="status" aria-live="polite" />
+  </div>;
+}
+
 function CampusDashboard({ dormitory }: { dormitory: string }) {
   const [motto, setMotto] = useState(() => readCampusStorage("green-campus-motto", "1위를 향해 아자아자!"));
   const [editingMotto, setEditingMotto] = useState(false);
@@ -1453,7 +1570,8 @@ function CampusDashboard({ dormitory }: { dormitory: string }) {
   const showPlaceholder = (label: string) => setNotice(label + " 화면은 준비 중이에요.");
   return (
     <>
-    <main inert={returnOpen || rankingOpen || chatOpen || loungeOpen || gameOpen} className="app-page-scroll app-scrollbar bg-white pb-4">
+    <main inert={returnOpen || rankingOpen || chatOpen || loungeOpen || gameOpen} className="app-page-scroll app-scrollbar campus-refresh-scroll bg-white pb-4">
+      <CampusPullRefresh disabled={!!(returnOpen || rankingOpen || chatOpen || loungeOpen || gameOpen || notice || editingMotto || search)} onRefresh={() => setMotto(readCampusStorage("green-campus-motto", "1위를 향해 아자아자!"))} />
       <div className="mx-auto w-full max-w-[480px] pt-[var(--app-top)]">
         <header className="mx-[8%] flex h-10 items-center justify-between">
           <div className="flex items-center gap-1">
@@ -1624,7 +1742,8 @@ export default function App() {
           />
         )
       ) : (
-        <div className="app-page-scroll app-scrollbar baemin-home">
+        <div className="app-page-scroll app-scrollbar campus-refresh-scroll baemin-home">
+          <CampusPullRefresh disabled={isHomeSearching} />
           <header className="baemin-hero">
             <div className="baemin-header-row">
               <button type="button" className="baemin-location">기숙사 <ChevronDown size={14} fill="currentColor" strokeWidth={2.5} /></button>
