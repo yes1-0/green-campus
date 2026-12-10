@@ -50,7 +50,7 @@ const homeRestaurants = [
     { name: "[Best] 시그니처 카페수아 볶음밥", price: "8,000원", old: "9,000원", photo: photo_sua_rice },
     { name: "[Best] 오리지널 타코야끼(8P)", price: "6,000원", old: "7,000원", photo: photo_sua_tako }
   ]},
-  { id: "third", name: "어묵우동 · 왕돈까스", keywords: "삼진어묵 어묵우동 우동 왕돈까스 돈가스 돈카츠", rating: "", reviews: "", minutes: 0, menus: [
+  { id: "third", name: "삼진어묵", keywords: "삼진어묵 어묵우동 우동 왕돈까스 돈가스 돈카츠", rating: "4.8", reviews: "156", minutes: 23, menus: [
     { name: "[삼진어묵] 어묵우동", price: "10,000원", old: "", photo: photo_udon },
     { name: "왕돈까스", price: "13,000원", old: "", photo: photo_pork_cutlet }
   ]}
