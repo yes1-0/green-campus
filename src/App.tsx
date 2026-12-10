@@ -24,38 +24,12 @@ import {
   X,
 } from "lucide-react";
 
-const foodCategories = [
-  { label: "치킨", icon: "🍗", tone: "bg-[#fff7e8]" },
-  { label: "중식", icon: "🍜", tone: "bg-[#fff5e6]" },
-  { label: "분식", icon: "🍢", tone: "bg-[#fff1e9]" },
-  { label: "카페·디저트", icon: "🥤", tone: "bg-[#f2f4f5]" },
-  { label: "패스트푸드", icon: "🍔", tone: "bg-[#fff6dd]" },
-  { label: "배장할인", icon: "3,000원\n선착순", tone: "bg-[#4818ec] text-white", badge: true },
-  {
-    label: "타임세일",
-    icon: "％",
-    tone: "bg-[#fff0ed] text-[#f04444]",
-    badge: true,
-    timer: "14:47",
-  },
-  { label: "한그릇", icon: "한\n％", tone: "bg-[#efeaff] text-[#6254d8]", badge: true },
-  { label: "찜·탕", icon: "🍲", tone: "bg-[#f4f3f0]" },
-  { label: "BBQ", icon: "bbq", tone: "bg-[#ff3459] text-[#ffef55]", badge: true },
-];
-
-const stores = [
-  { name: "보틀오더", logo: "오더", color: "#ff4b08", badge: "토들 NEW" },
-  { name: "CU", logo: "CU", color: "#7524a8", badge: "배달팁 0원" },
-  { name: "GS25", logo: "GS25", color: "#2987ef", badge: "최대 5천원" },
-  { name: "세븐일레븐", logo: "7", color: "#18a96b", badge: "" },
-  { name: "이마트24", logo: "emart\n24", color: "#ffad00", badge: "" },
-  { name: "GS더프레시", logo: "GS", color: "#283dc4", badge: "블프특가" },
-];
-
+const foodCategories = ["치킨", "중식", "분식", "카페·디저트", "패스트푸드", "배짱할인", "타임세일", "한그릇", "찜·탕", "BBQ"];
+const stores = ["보틀오더", "CU", "GS25", "세븐일레븐", "이마트24", "GS더프레시"];
 const deals = [
-  { title: "오늘만 이 가격", shop: "매콤한집", price: "8,900원", emoji: "🍲", color: "#ffe4e8" },
-  { title: "인기 메뉴 특가", shop: "불맛닭갈비", price: "12,000원", emoji: "🍗", color: "#fff1e8" },
-  { title: "든든한 한 끼", shop: "그린키친", price: "9,500원", emoji: "🥗", color: "#e7f8ed" },
+  { title: "오늘만 이 가격", shop: "스마일김치볶음밥", price: "12,000원", image: "./assets/home/deal-0.jpg" },
+  { title: "인기 메뉴 특가", shop: "카페수아", price: "8,000원", image: "./assets/home/deal-1.jpg" },
+  { title: "든든한 한 끼", shop: "왕돈까스", price: "13,000원", image: "./assets/home/deal-2.jpg" },
 ];
 
 const navItems = [
@@ -1625,201 +1599,81 @@ export default function App() {
           />
         )
       ) : (
-        <div className="app-page-scroll app-scrollbar bg-[#f5f6f7]">
-          <header className="bg-[#e6fff8]">
-        <div className="w-full pb-4 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] pt-[var(--app-top)] sm:px-6 lg:px-10">
-          <div className="flex min-h-11 items-center justify-between px-0.5">
-            <button className="flex items-center gap-1 text-[15px] font-extrabold">
-              기숙사
-              <ChevronDown size={14} strokeWidth={3} />
-            </button>
-            <div className="flex items-center gap-1">
-              <div className="mr-1 rounded-sm bg-[#202426] px-1.5 py-1 text-[11px] font-black text-white">
-                배민클럽
+        <div className="app-page-scroll app-scrollbar baemin-home">
+          <header className="baemin-hero">
+            <div className="baemin-header-row">
+              <button type="button" className="baemin-location">기숙사 <ChevronDown size={14} fill="currentColor" strokeWidth={2.5} /></button>
+              <div className="baemin-header-actions">
+                <img className="baemin-club" src="./assets/home/club.png" alt="배민클럽" />
+                <button type="button" className="header-action" aria-label="알림"><Bell size={23} strokeWidth={2.3}/><span className="baemin-notification-dot"/></button>
+                <button type="button" className="header-action" aria-label="장바구니"><ShoppingCart size={24} strokeWidth={2.3}/></button>
               </div>
-              <button className="header-action" aria-label="알림">
-                <Bell size={22} />
-                <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-[#ff4a69]" />
-              </button>
-              <button className="header-action" aria-label="장바구니">
-                <ShoppingCart size={23} />
-              </button>
             </div>
-          </div>
-
-          <label className="mt-4 flex h-11 items-center rounded-[22px] border border-[#272727] bg-white px-4">
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              className="min-w-0 flex-1 bg-transparent text-[14px] font-medium outline-none placeholder:text-[#888]"
-              placeholder="덮밥? 볶음밥?"
-            />
-            <Search size={22} strokeWidth={2.2} />
-          </label>
-
-          <section className="mt-4 flex min-h-[94px] items-center justify-between gap-4 overflow-hidden">
-            <div className="shrink-0">
-              <p className="text-[16px] font-extrabold leading-[1.45] tracking-[-0.04em]">
-                배민클럽만 받는 혜택!
-                <br />
-                쿠폰팩 + 배달팁 0원
-              </p>
-              <button className="mt-1.5 flex items-center gap-1 rounded bg-[#171b1d] px-3 py-1.5 text-[11px] font-bold text-white">
-                지금 바로 확인하기
-                <ChevronRight size={13} />
-              </button>
-            </div>
-            <div className="relative mr-1 flex h-[82px] w-[124px] shrink-0 items-center justify-center sm:mr-10">
-              <div className="coupon-card">쿠폰</div>
-              <span className="absolute bottom-1 right-0 text-[38px] drop-shadow-sm">🎁</span>
-              <span className="absolute right-1 top-1 text-[#0ccce4]">✦</span>
-            </div>
-          </section>
-          <div className="flex justify-center gap-2">
-            <span className="h-1.5 w-5 rounded-full bg-[#a5d4cb]" />
-            <span className="size-1.5 rounded-full bg-[#a5d4cb]" />
-          </div>
-        </div>
-      </header>
-
-      <main className="w-full">
-        <section className="rounded-t-[14px] bg-white">
-          <div className="scrollbar-none flex overflow-x-auto border-b border-[#e7e7e7] px-4 sm:justify-center sm:gap-3">
-            {["음식배달", "픽업", "장보기·쇼핑", "선물하기", "혜택모아보기"].map((menu) => (
-              <button
-                key={menu}
-                onClick={() => setActiveMenu(menu)}
-                className={`relative shrink-0 px-2 py-3.5 text-[17px] font-bold tracking-[-0.05em] sm:px-5 ${
-                  activeMenu === menu ? "text-black" : "text-[#292929]"
-                }`}
-              >
-                {menu}
-                {activeMenu === menu ? (
-                  <span className="absolute inset-x-1 bottom-0 h-[3px] rounded-full bg-black" />
-                ) : null}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-5 gap-x-1 gap-y-4 px-4 py-4 md:grid-cols-10 md:px-8">
-            {foodCategories.map((category) => (
-              <button key={category.label} className="group flex min-w-0 flex-col items-center">
-                <div
-                  className={`relative grid size-[60px] place-items-center rounded-[21px] text-[32px] font-black leading-[0.8] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.015)] transition-transform group-hover:-translate-y-1 sm:size-[66px] ${category.tone}`}
-                >
-                  {category.timer ? (
-                    <span className="absolute -top-2 rounded-full bg-white px-1.5 text-[10px] text-[#ff4141] shadow-sm">
-                      {category.timer}
-                    </span>
-                  ) : null}
-                  {category.badge ? (
-                    <span className="whitespace-pre-line text-center text-[15px] leading-[1]">
-                      {category.icon}
-                    </span>
-                  ) : (
-                    category.icon
-                  )}
-                </div>
-                <span className="mt-2 truncate text-[12px] font-bold tracking-[-0.05em] sm:text-[13px]">
-                  {category.label}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          <button className="flex w-full items-center justify-center gap-0.5 border-y border-[#efefef] py-3 text-[14px] font-bold">
-            음식배달에서 더보기
-            <ChevronRight size={17} />
-          </button>
-        </section>
-
-        <section className="mt-2 bg-white px-4 py-5 md:px-8">
-          <div className="scrollbar-none flex gap-4 overflow-x-auto lg:justify-center">
-            {stores.map((store) => (
-              <button key={store.name} className="flex w-[58px] shrink-0 flex-col items-center">
-                <div className="relative">
-                  {store.badge ? (
-                    <span className="absolute -top-2 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#e4dcff] bg-white px-1 text-[9px] font-bold text-[#513de4]">
-                      {store.badge}
-                    </span>
-                  ) : null}
-                  <div
-                    className="grid size-[56px] place-items-center rounded-full text-center text-[15px] font-black leading-[0.85] text-white"
-                    style={{ backgroundColor: store.color }}
-                  >
-                    {store.logo.split("\n").map((line) => (
-                      <span key={line} className="block">
-                        {line}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <span className="mt-2 whitespace-nowrap text-[12px] font-bold">{store.name}</span>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-2 bg-white px-4 pb-8 pt-5 md:px-8">
-          <div className="mb-4 flex items-center gap-1.5">
-            <div className="flex gap-0.5 font-black text-white">
-              {"1447".split("").map((number, index) => (
-                <span
-                  key={`${number}-${index}`}
-                  className="grid size-5 place-items-center rounded-[5px] bg-[#1c1e20] text-[13px]"
-                >
-                  {number}
-                </span>
-              ))}
-            </div>
-            <h2 className="text-[18px] font-black tracking-[-0.05em]">어?! 타임세일 떴다</h2>
-            <span className="grid size-4 place-items-center rounded-full border border-[#aaa] text-[10px] text-[#777]">
-              i
-            </span>
-          </div>
-
-          {filteredDeals.length ? (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredDeals.map((deal, index) => (
-                <article
-                  key={deal.shop}
-                  className="relative flex min-h-[150px] overflow-hidden rounded-[12px] p-4"
-                  style={{ backgroundColor: deal.color }}
-                >
-                  <div className="z-10 flex flex-col">
-                    <p className="text-[12px] font-bold text-[#e05670]">{deal.title}</p>
-                    <h3 className="mt-1 text-lg font-black">{deal.shop}</h3>
-                    <p className="mt-auto text-[17px] font-black">{deal.price}</p>
-                  </div>
-                  <span className="absolute bottom-0 right-3 text-[78px] drop-shadow-sm">
-                    {deal.emoji}
-                  </span>
-                  <button
-                    onClick={() => toggleLiked(index)}
-                    className="absolute right-2 top-2 z-10 grid size-8 place-items-center rounded-full bg-white/75"
-                    aria-label={`${deal.shop} 찜하기`}
-                  >
-                    <Heart
-                      size={18}
-                      className={likedDeals.includes(index) ? "text-[#ff4768]" : "text-[#4d4d4d]"}
-                      fill={likedDeals.includes(index) ? "currentColor" : "none"}
-                    />
+            <label className="baemin-search">
+              <input value={query} onChange={event => setQuery(event.target.value)} placeholder="덮밥? 볶음밥?" aria-label="메뉴 검색" />
+              <Search size={23} strokeWidth={2.4}/>
+            </label>
+            <section className="baemin-promotion">
+              <div className="baemin-promo-copy">
+                <p>배민클럽만 받는 혜택!<br/><span>쿠폰팩 + 배달팁 0원</span></p>
+                <button type="button">지금 바로 확인하기 <ChevronRight size={15}/></button>
+              </div>
+              <img src="./assets/home/coupon.png" alt="쿠폰과 선물 상자" className="baemin-coupon" />
+            </section>
+            <div className="baemin-pagination" aria-hidden="true"><span/><span/></div>
+          </header>
+          <main>
+            <section className="baemin-categories">
+              <div className="baemin-menu-tabs scrollbar-none">
+                {["음식배달", "픽업", "장보기·쇼핑", "선물하기", "혜택모아보기"].map(menu => (
+                  <button type="button" key={menu} onClick={() => setActiveMenu(menu)} className={activeMenu === menu ? "is-active" : ""}>
+                    {menu === "픽업" && <span className="baemin-pickup-badge">케이크할인받고</span>}
+                    {menu}
                   </button>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-2xl bg-[#f5f6f7] py-12 text-center text-sm font-bold text-[#777]">
-              “{query}” 검색 결과가 없어요.
-            </div>
-          )}
-        </section>
+                ))}
+              </div>
+              <div className="baemin-category-grid">
+                {foodCategories.map((label, i) => (
+                  <button type="button" key={label} className="baemin-category">
+                    <span className="baemin-category-art"><img className={i === 6 ? "has-timer" : ""} src={`./assets/home/category-${i}.png`} alt="" draggable={false}/></span>
+                    <span className="baemin-category-label">{label}</span>
+                  </button>
+                ))}
+              </div>
+              <button type="button" className="baemin-more">음식배달에서 더보기 <ChevronRight size={19}/></button>
+            </section>
+            <section className="baemin-store-section" aria-label="편의점 목록">
+              <div className="baemin-store-list scrollbar-none">
+                {stores.map((name, i) => (
+                  <button type="button" key={name} className="baemin-store">
+                    {i < 5 ? <img src={`./assets/home/store-${i}.png`} alt="" draggable={false}/> : <span className="baemin-store-fallback"><small>블프특가</small>GS</span>}
+                    <span>{name}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+            <section className="baemin-deals">
+              <div className="baemin-sale-heading">
+                <span className="baemin-sale-clock" aria-label="14분 47초"><b>1</b><b>4</b><span>:</span><b>4</b><b>7</b></span>
+                <h2>어?! 타임세일 떴다</h2><Info size={15} color="#aeb3b4"/>
+              </div>
+              {filteredDeals.length ? <div className="baemin-deal-list scrollbar-none">
+                {filteredDeals.map(deal => {
+                  const index = deals.indexOf(deal);
+                  return <article key={deal.shop} className="baemin-deal-card">
+                    <p>{deal.title}</p><img src={deal.image} alt={deal.shop}/>
+                    <h3>{deal.shop}</h3><strong>{deal.price}</strong>
+                    <button type="button" onClick={() => toggleLiked(index)} aria-label={`${deal.shop} 찜하기`}><Heart size={17} color={likedDeals.includes(index) ? "#ff4768" : "#4d4d4d"} fill={likedDeals.includes(index) ? "#ff4768" : "none"}/></button>
+                  </article>;
+                })}
+              </div> : <p className="baemin-empty">“{query}” 검색 결과가 없어요.</p>}
+            </section>
           </main>
         </div>
       )}
 
       {activeTab === "그린캠퍼스" && campusView !== "intro" && campusView !== "dashboard" ? null : (
-        <nav className="app-bottom-nav fixed inset-x-0 bottom-0 z-30 border-t border-[#e8e8e8] bg-white/95 pb-[var(--app-bottom)] pl-[max(4px,env(safe-area-inset-left))] pr-[max(4px,env(safe-area-inset-right))] backdrop-blur-xl">
+        <nav className={`app-bottom-nav fixed inset-x-0 bottom-0 z-30 border-t border-[#e8e8e8] bg-white/95 pb-[var(--app-bottom)] pl-[max(4px,env(safe-area-inset-left))] pr-[max(4px,env(safe-area-inset-right))] backdrop-blur-xl ${activeTab === "홈" ? "baemin-floating-nav" : ""}`}>
           <div className="grid h-[54px] w-full grid-cols-6 items-stretch px-1 pt-2">
           {navItems.map(({ label, icon: Icon, image }) => {
             const active = activeTab === label;

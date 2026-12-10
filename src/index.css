@@ -251,3 +251,63 @@ html, body { margin: 0; min-width: 0; width: 100%; height: 100%; overflow: hidde
   .campus-intro > section { margin-top: 10px; }
   .campus-game-scroll > div:not([aria-hidden]), .campus-game-scroll > form { gap: 10px; }
 }
+
+/* Baemin home — responsive reconstruction of the supplied design. */
+.baemin-home { background: #eff2f4; color: #191b1d; --home-pad: clamp(14px, 4.3vw, 21px); }
+.baemin-hero { padding: var(--app-top) var(--home-pad) 16px; background: linear-gradient(180deg,#e6fff8 0%,#e6fff8 63%,#b5f8ed 100%); }
+.baemin-header-row { display:flex; align-items:center; justify-content:space-between; min-height:40px; gap:6px; }
+.baemin-location { display:flex; align-items:center; gap:3px; font-size:16px; font-weight:850; white-space:nowrap; }
+.baemin-header-actions { display:flex; align-items:center; gap:4px; }
+.baemin-header-actions .header-action { width:34px; height:38px; }
+.baemin-club { width:65px; height:auto; object-fit:contain; margin-right:5px; }
+.baemin-notification-dot { position:absolute; width:5px; height:5px; top:5px; right:4px; border-radius:50%; background:#ed439f; }
+.baemin-search { display:flex; align-items:center; gap:10px; height:44px; margin-top:5px; padding:0 16px; border:1.5px solid #252728; border-radius:999px; background:white; }
+.baemin-search input { min-width:0; flex:1; font-size:16px; font-weight:650; background:transparent; outline:none; }
+.baemin-search input::placeholder { color:#888b8c; opacity:1; }
+.baemin-promotion { display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:98px; margin-top:13px; }
+.baemin-promo-copy { flex:1; min-width:0; position:relative; z-index:1; }
+.baemin-promo-copy p { font-size:clamp(14px,3.8vw,19px); font-weight:850; line-height:1.45; letter-spacing:-.055em; white-space:nowrap; }
+.baemin-promo-copy p span { box-shadow: inset 0 -.3em #bcefe7; }
+.baemin-promo-copy button { display:inline-flex; align-items:center; gap:4px; margin-top:7px; border-radius:5px; background:#171b1d; color:white; padding:6px 10px; font-size:clamp(11px,3vw,14px); font-weight:750; white-space:nowrap; }
+.baemin-coupon { width:34%; max-width:136px; flex-shrink:0; object-fit:contain; }
+.baemin-pagination { display:flex; justify-content:center; align-items:center; gap:8px; height:12px; margin-top:1px; }
+.baemin-pagination span { background:#99c6bf; width:6px; height:6px; border-radius:99px; }
+.baemin-pagination span:first-child { width:20px; background:linear-gradient(90deg,#dceae7 18%,#99c6bf 18%); }
+.baemin-categories { background:white; border-radius:15px 15px 0 0; margin-top:-1px; }
+.baemin-menu-tabs { display:flex; align-items:stretch; gap:clamp(8px,3vw,15px); padding:8px var(--home-pad) 0; overflow-x:auto; border-bottom:1px solid #e1e3e4; }
+.baemin-menu-tabs button { position:relative; flex-shrink:0; padding:7px 0 15px; font-weight:850; font-size:clamp(14px,4vw,19px); letter-spacing:-.055em; white-space:nowrap; }
+.baemin-menu-tabs button.is-active::after { content:""; position:absolute; bottom:0; height:3px; left:0; right:0; border-radius:3px 3px 0 0; background:#191b1d; }
+.baemin-pickup-badge { position:absolute; left:50%; transform:translateX(-50%); top:-8px; border:1px solid #989b9d; border-radius:99px; background:white; padding:0 4px; font-size:9px; font-weight:650; color:#555; white-space:nowrap; line-height:14px; }
+.baemin-category-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); column-gap:7px; row-gap:13px; padding:16px var(--home-pad) 17px; }
+.baemin-category { display:flex; flex-direction:column; align-items:center; min-width:0; gap:5px; }
+.baemin-category-art { display:block; position:relative; width:100%; max-width:76px; aspect-ratio:1; }
+.baemin-category-art img { display:block; width:100%; height:100%; object-fit:contain; }
+.baemin-category-art img.has-timer { position:absolute; bottom:0; height:auto; }
+.baemin-category-label { white-space:nowrap; font-size:clamp(10px,3.05vw,14px); font-weight:750; letter-spacing:-.07em; line-height:1.2; }
+.baemin-more { display:flex; align-items:center; justify-content:center; gap:3px; width:100%; min-height:39px; border-top:1px solid #eff0f1; font-size:15px; font-weight:800; }
+.baemin-store-section { margin-top:8px; background:white; padding:8px 0 16px; }
+.baemin-store-list { display:flex; gap:clamp(9px,3vw,15px); padding:0 var(--home-pad); overflow-x:auto; }
+.baemin-store { flex:0 0 clamp(57px,15vw,72px); display:flex; flex-direction:column; align-items:center; gap:4px; white-space:nowrap; font-size:12px; font-weight:750; }
+.baemin-store img,.baemin-store-fallback { width:100%; aspect-ratio:121/139; object-fit:contain; }
+.baemin-store-fallback { display:flex; flex-direction:column; justify-content:center; align-items:center; background:#17245e; border-radius:50%; color:white; font-weight:900; font-size:20px; }
+.baemin-store-fallback small { font-size:9px; }
+.baemin-deals { margin-top:8px; background:#fff; padding:16px 0 20px; }
+.baemin-sale-heading { padding:0 var(--home-pad); display:flex; align-items:center; gap:6px; }
+.baemin-sale-clock { display:flex; align-items:center; gap:2px; font-size:17px; font-weight:900; }
+.baemin-sale-clock b { display:grid; place-items:center; background:#191b1d; color:white; width:19px; height:22px; border-radius:5px; }
+.baemin-sale-heading h2 { font-weight:850; font-size:clamp(15px,4.4vw,21px); white-space:nowrap; letter-spacing:-.055em; }
+.baemin-deal-list { display:flex; overflow-x:auto; gap:2px; margin:17px var(--home-pad) 0; border-radius:12px; }
+.baemin-deal-card { flex:0 0 48%; position:relative; background:#fff0f1; padding:10px 8px; overflow:hidden; }
+.baemin-deal-card p { color:#bb5565; font-size:11px; font-weight:750; margin-bottom:5px; }
+.baemin-deal-card img { width:100%; aspect-ratio:1.4; object-fit:cover; border-radius:7px; }
+.baemin-deal-card h3 { font-size:13px; font-weight:750; margin-top:6px; }
+.baemin-deal-card strong { font-size:15px; }
+.baemin-deal-card button { position:absolute; right:12px; top:35px; display:grid; place-items:center; width:29px; height:29px; border-radius:50%; background:#ffffffdd; }
+.baemin-empty { margin:16px; padding:22px; background:#f6f6f6; text-align:center; border-radius:12px; }
+/* Floating translucent home navigation, without changing campus navigation. */
+.app-bottom-nav.baemin-floating-nav { left:max(12px,env(safe-area-inset-left,0px)); right:max(12px,env(safe-area-inset-right,0px)); bottom:var(--app-bottom); height:54px; padding:0 4px; border:1px solid #e6dfe0; border-radius:24px; background:linear-gradient(110deg,rgba(255,255,255,.94),rgba(255,232,235,.92),rgba(255,255,255,.94)); box-shadow:0 2px 10px #0000000b; }
+.baemin-floating-nav > div { height:100%; padding-top:5px; }
+.baemin-floating-nav button { font-size:clamp(9px,2.6vw,12px); }
+.baemin-floating-nav button > span:first-child { height:23px; }
+.baemin-floating-nav button > span:first-child svg { width:23px; height:23px; }
+@media(max-width:350px) { .baemin-home { --home-pad:12px; } .baemin-category-grid { column-gap:5px; } .baemin-promo-copy p { font-size:14px; } .baemin-menu-tabs { gap:9px; } }
