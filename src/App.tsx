@@ -143,9 +143,8 @@ function GreenCampusScreen({
         "--figma-make-local-effect-type": "DROP_SHADOW",
         boxShadow: "rgba(0, 0, 0, 0.25) 0px 4px 4px 0px",
       }}
-      className="campus-refresh-scroll campus-intro app-page-scroll app-scrollbar bg-white pb-6 pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] pt-[var(--app-top)]"
+      className="campus-no-refresh-scroll campus-intro app-page-scroll app-scrollbar bg-white pb-6 pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] pt-[var(--app-top)]"
     >
-      <CampusPullRefresh />
       <div className="flex items-center gap-1.5 px-1">
         <h1
           style={{ fontFamily: '"Campus Hanna Eleven", "BM HANNA 11yrs old OTF", "BM HANNA 11yrs old", "BM HANNA 11yrs old:Regular", "Black Han Sans", sans-serif', fontWeight: 400, fontStyle: "normal", backgroundColor: "rgb(255, 255, 255)" }}
@@ -275,8 +274,7 @@ function StudentVerificationScreen({
   }, [alreadyVerified]);
 
   return (
-    <main className="campus-refresh-scroll campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
-      <CampusPullRefresh />
+    <main className="campus-no-refresh-scroll campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
       <button
         type="button"
         onClick={onClose}
@@ -375,8 +373,7 @@ function DormitorySetupScreen({
   ];
 
   return (
-    <main className="campus-refresh-scroll campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
-      <CampusPullRefresh />
+    <main className="campus-no-refresh-scroll campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
       <button
         type="button"
         onClick={onClose}
@@ -512,8 +509,7 @@ function ProfileSetupScreen({
   };
 
   return (
-    <main className="campus-refresh-scroll campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
-      <CampusPullRefresh />
+    <main className="campus-no-refresh-scroll campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
       <button
         type="button"
         onClick={onClose}
