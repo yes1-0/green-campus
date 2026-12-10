@@ -90,7 +90,7 @@ function GreenCampusScreen({
         "--figma-make-local-effect-type": "DROP_SHADOW",
         boxShadow: "rgba(0, 0, 0, 0.25) 0px 4px 4px 0px",
       }}
-      className="fixed inset-0 h-dvh overflow-hidden bg-white pb-24 pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] pt-[max(64px,calc(env(safe-area-inset-top)+20px))]"
+      className="campus-intro app-page-scroll app-scrollbar bg-white pb-6 pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] pt-[var(--app-top)]"
     >
       <div className="flex items-center gap-1.5 px-1">
         <h1
@@ -108,7 +108,7 @@ function GreenCampusScreen({
         </div>
       </div>
 
-      <section className="-ml-2 mt-[70px] flex min-h-[105px] items-center justify-between gap-3 pr-2">
+      <section className="-ml-2 mt-5 flex min-h-[105px] items-center justify-between gap-3 pr-2">
         <div className="grid h-[105px] w-[152px] shrink-0 place-items-center overflow-hidden">
           <img
             src="./assets/8a5e7.png"
@@ -123,7 +123,7 @@ function GreenCampusScreen({
         </p>
       </section>
 
-      <section className="mt-7 flex min-h-[107px] items-center overflow-hidden rounded-[20px] bg-[#f9f9f9] px-6">
+      <section className="mt-4 flex min-h-[96px] items-center overflow-hidden rounded-[20px] bg-[#f9f9f9] px-6">
         <h2 className="campus-display campus-hanna-copy break-keep text-[25px] leading-[1.08] text-black">
           잠깐!
           <br />
@@ -183,7 +183,7 @@ function GreenCampusScreen({
         </div>
       </section>
 
-      <div className="mt-14 flex flex-col items-center gap-5">
+      <div className="mt-6 flex flex-col items-center gap-3">
         <button
           type="button"
           onClick={onConfirm}
@@ -221,17 +221,17 @@ function StudentVerificationScreen({
   }, [alreadyVerified]);
 
   return (
-    <main className="fixed inset-0 h-dvh overflow-hidden bg-white">
+    <main className="campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
       <button
         type="button"
         onClick={onClose}
         aria-label="학생증 확인 닫기"
-        className="absolute left-[max(16px,env(safe-area-inset-left))] top-[max(24px,calc(env(safe-area-inset-top)+12px))] z-20 grid size-10 place-items-center text-[#202427]"
+        className="setup-close grid size-10 shrink-0 place-items-center text-[#202427]"
       >
         <X size={31} strokeWidth={2.2} />
       </button>
 
-      <div className="absolute left-1/2 top-[max(80px,calc(env(safe-area-inset-top)+50px))] flex w-[208px] -translate-x-1/2 items-center">
+      <div className="setup-steps mx-auto flex w-[208px] shrink-0 items-center">
         {[1, 2, 3].map((step, index) => (
           <div key={step} className="contents">
             {index ? <span className="h-px flex-1 bg-[#c9c9c9]" /> : null}
@@ -246,7 +246,7 @@ function StudentVerificationScreen({
         ))}
       </div>
 
-      <section className="absolute left-1/2 top-[34.5%] grid w-[calc(100%-72px)] max-w-[311px] -translate-x-1/2 place-items-center rounded-[18px] bg-[#f9f9f9] h-fit mb-[-69px] mt-[-69px] pb-[29px] pt-[29px]">
+      <section className="setup-card mx-auto grid w-[calc(100%-48px)] max-w-[311px] shrink-0 place-items-center rounded-[18px] bg-[#f9f9f9] py-6">
         <img
           src="./assets/c2ad5.png"
           alt="학생증"
@@ -255,7 +255,7 @@ function StudentVerificationScreen({
       </section>
 
       <p
-        className={`campus-display absolute left-1/2 top-[calc(71.3%-30px)] mb-[-115px] mt-[-115px] w-max -translate-x-1/2 text-center text-[20px] leading-none ${
+        className={`campus-display mt-6 px-3 text-center text-[20px] leading-tight ${
           isComplete ? "text-black" : "text-[#696969]"
         }`}
       >
@@ -263,7 +263,7 @@ function StudentVerificationScreen({
       </p>
 
       <div
-        className={`absolute left-1/2 top-[calc(74%-110px)] -translate-x-1/2 ${
+        className={`mx-auto mt-3 shrink-0 ${
           isComplete ? "h-[149px] w-[163px]" : "h-[111px] w-[101px]"
         }`}
       >
@@ -286,7 +286,7 @@ function StudentVerificationScreen({
         <button
           type="button"
           onClick={onNext}
-          className="campus-display absolute bottom-[calc(max(28px,env(safe-area-inset-bottom))+20px)] left-1/2 h-[43px] w-[167px] -translate-x-1/2 rounded-full bg-[#292929] text-[14px] leading-none text-white"
+          className="campus-display mx-auto mt-7 h-[43px] w-[167px] shrink-0 rounded-full bg-[#292929] text-[14px] leading-none text-white"
         >
           다음
         </button>
@@ -320,17 +320,17 @@ function DormitorySetupScreen({
   ];
 
   return (
-    <main className="fixed inset-0 h-dvh overflow-hidden bg-white">
+    <main className="campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
       <button
         type="button"
         onClick={onClose}
         aria-label="기숙사 설정 닫기"
-        className="absolute left-[max(16px,env(safe-area-inset-left))] top-[max(24px,calc(env(safe-area-inset-top)+12px))] z-20 grid size-10 place-items-center text-[#202427]"
+        className="setup-close grid size-10 shrink-0 place-items-center text-[#202427]"
       >
         <X size={31} strokeWidth={2.2} />
       </button>
 
-      <div className="absolute left-1/2 top-[max(80px,calc(env(safe-area-inset-top)+50px))] flex w-[208px] -translate-x-1/2 items-center">
+      <div className="setup-steps mx-auto flex w-[208px] shrink-0 items-center">
         {[1, 2, 3].map((step, index) => (
           <div key={step} className="contents">
             {index ? (
@@ -347,24 +347,24 @@ function DormitorySetupScreen({
         ))}
       </div>
 
-      <section className="absolute left-1/2 top-[36.8%] flex h-[201px] w-[calc(100%-58px)] max-w-[316px] -translate-x-1/2 flex-col items-center rounded-[18px] bg-[#f9f9f9] pt-[43px]">
+      <section className="setup-card mx-auto flex min-h-[190px] w-[calc(100%-48px)] max-w-[316px] shrink-0 flex-col items-center rounded-[18px] bg-[#f9f9f9] pt-9">
         <h1 className="campus-display text-[17px] leading-none text-black">
           중앙대학교 다빈치캠퍼스
         </h1>
-        <div className="relative mt-[36px] h-[38px] w-[236px]">
+        <div className="relative mt-7 min-h-[38px] w-[236px] max-w-[90%] pb-3">
           <button
             type="button"
             onClick={() => setIsDormitoryOpen((current) => !current)}
             aria-expanded={isDormitoryOpen}
             aria-haspopup="listbox"
-            className="flex h-full w-full items-center rounded-full bg-[#dedede] pl-[39px] pr-12 text-left text-[15px] font-medium text-[#8e8e8e]"
+            className="flex h-[38px] w-full items-center rounded-full bg-[#dedede] pl-[39px] pr-12 text-left text-[15px] font-medium text-[#8e8e8e]"
           >
             {dormitory || "기숙사를 선택하세요"}
           </button>
           <ChevronDown
             size={20}
             strokeWidth={2}
-            className={`pointer-events-none absolute right-[34px] top-1/2 -translate-y-1/2 text-black transition-transform ${
+            className={`pointer-events-none absolute right-[34px] top-[19px] -translate-y-1/2 text-black transition-transform ${
               isDormitoryOpen ? "rotate-180" : ""
             }`}
           />
@@ -372,7 +372,7 @@ function DormitorySetupScreen({
             <div
               role="listbox"
               aria-label="기숙사 선택지"
-              className="dormitory-scroll app-scrollbar absolute left-1/2 top-[46px] z-30 max-h-[140px] w-full -translate-x-1/2 overflow-x-hidden overflow-y-auto rounded-[22px] border border-[#9c9c9c] bg-gradient-to-r from-[#aaa] via-[#c9c9c9] to-[#aaa] px-5 shadow-[0_4px_10px_rgba(0,0,0,0.18)]"
+              className="dormitory-scroll app-scrollbar relative z-30 mt-2 max-h-[140px] w-full overflow-x-hidden overflow-y-auto rounded-[22px] border border-[#9c9c9c] bg-gradient-to-r from-[#aaa] via-[#c9c9c9] to-[#aaa] px-5 shadow-[0_4px_10px_rgba(0,0,0,0.18)]"
             >
               {dormitoryOptions.map((option) => (
                 <button
@@ -397,10 +397,7 @@ function DormitorySetupScreen({
       </section>
 
       <div
-        style={{
-          top: "calc(max(64px, calc(env(safe-area-inset-top) + 20px)) + 594.71875px)",
-        }}
-        className="absolute inset-x-0 flex flex-col items-center gap-5"
+        className="setup-actions flex shrink-0 flex-col items-center gap-3"
       >
         <button
           type="button"
@@ -459,17 +456,17 @@ function ProfileSetupScreen({
   };
 
   return (
-    <main className="fixed inset-0 h-dvh overflow-hidden bg-white">
+    <main className="campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
       <button
         type="button"
         onClick={onClose}
         aria-label="프로필 설정 닫기"
-        className="absolute left-[max(16px,env(safe-area-inset-left))] top-[max(24px,calc(env(safe-area-inset-top)+12px))] z-20 grid size-10 place-items-center text-[#202427]"
+        className="setup-close grid size-10 shrink-0 place-items-center text-[#202427]"
       >
         <X size={31} strokeWidth={2.2} />
       </button>
 
-      <div className="absolute left-1/2 top-[max(80px,calc(env(safe-area-inset-top)+50px))] flex w-[208px] -translate-x-1/2 items-center">
+      <div className="setup-steps mx-auto flex w-[208px] shrink-0 items-center">
         {[1, 2, 3].map((step, index) => (
           <div key={step} className="contents">
             {index ? <span className="h-px flex-1 bg-[#2ac1bc]" /> : null}
@@ -480,7 +477,7 @@ function ProfileSetupScreen({
         ))}
       </div>
 
-      <h1 className="campus-display absolute inset-x-4 top-[max(160px,calc(env(safe-area-inset-top)+130px))] text-center text-[20px] leading-tight text-black">
+      <h1 className="campus-display setup-title px-4 text-center text-[20px] leading-tight text-black">
         프로필을 설정해주세요
       </h1>
 
@@ -491,7 +488,7 @@ function ProfileSetupScreen({
         onChange={(event) => updateProfileImage(event.target.files?.[0])}
         className="sr-only"
       />
-      <div className="absolute left-1/2 top-[34.7%] flex -translate-x-1/2 flex-col items-center gap-2">
+      <div className="setup-profile mx-auto flex shrink-0 flex-col items-center gap-2">
         <label
           htmlFor="profile-image"
           className="relative size-32 shrink-0 cursor-pointer"
@@ -528,10 +525,7 @@ function ProfileSetupScreen({
       </div>
 
       <div
-        style={{
-          top: "calc(max(64px, calc(env(safe-area-inset-top) + 20px)) + 594.71875px)",
-        }}
-        className="absolute inset-x-0 flex flex-col items-center gap-5"
+        className="setup-actions flex shrink-0 flex-col items-center gap-3"
       >
         <button
           type="button"
@@ -592,11 +586,11 @@ function CampusReturnScreen({ dormitory, time, onClose }: { dormitory: string; t
   return (
     <section role="dialog" aria-modal="true" aria-label="다회용기 반납하기" className="app-scrollbar fixed inset-0 z-[60] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#f2f5f4] text-black" style={{ scrollbarGutter: "stable" }}>
       <div className="mx-auto min-h-full w-full max-w-[480px] pb-[max(54px,env(safe-area-inset-bottom))]">
-        <header className="relative flex items-center justify-center px-12 pt-[max(62px,calc(env(safe-area-inset-top)+44px))]">
-          <button type="button" autoFocus onClick={onClose} aria-label="반납 화면 닫기" className="absolute left-[5%] top-[max(49px,calc(env(safe-area-inset-top)+31px))] grid size-9 place-items-center text-[#222]"><X size={26} strokeWidth={1.9}/></button>
+        <header className="relative flex items-center justify-center px-12 pt-[var(--app-top)]">
+          <button type="button" autoFocus onClick={onClose} aria-label="반납 화면 닫기" className="absolute left-[5%] top-[calc(var(--app-top)_-_7px)] grid size-9 place-items-center text-[#222]"><X size={26} strokeWidth={1.9}/></button>
           <h1 className="campus-display text-center text-[17px] leading-tight">다회용기 반납하기</h1>
         </header>
-        <p className="mt-[50px] px-[5%] pb-2.5 text-[13px] leading-snug">{nickname}님, 오늘도 맛있는 식사 하셨나요?</p>
+        <p className="mt-6 px-[5%] pb-2.5 text-[13px] leading-snug">{nickname}님, 오늘도 맛있는 식사 하셨나요?</p>
         <section aria-label="반납 남은 시간" className="mx-[2%] grid min-h-[145px] grid-cols-[32%_1fr] items-center gap-[4%] bg-gradient-to-b from-[#ffe4eb] to-[#faf9f9] px-[5%] py-5 shadow-[0_2px_4px_rgba(0,0,0,0.12)]">
           <img src={returnGuideBag} alt="다회용기 반납 가방" className="block h-auto w-full select-none object-contain" draggable={false}/>
           <div className="min-w-0">
@@ -659,9 +653,9 @@ function CampusReturnCompleteScreen({ onClose }: { onClose: () => void }) {
   const bounce = -Math.abs(Math.sin(elapsed / 1000 * Math.PI * 1.5)) * 4 * (1 - clamp(elapsed / 3600));
   return (
     <section role="dialog" aria-modal="true" aria-label="다회용기 반납 완료" className="app-scrollbar fixed inset-0 z-[60] overflow-x-hidden overflow-y-auto overscroll-contain text-black" style={{ background: "linear-gradient(180deg,#75ffda 0%,#b0ffea 55%,#e0fff8 100%)" }}>
-      <div className="relative mx-auto w-full max-w-[480px]" style={{minHeight:"max(620px,100dvh)"}}>
-        <button type="button" autoFocus onClick={onClose} aria-label="반납 완료 화면 닫기" className="absolute left-[6%] top-[max(49px,calc(env(safe-area-inset-top)+31px))] z-10 grid size-9 place-items-center text-[#222]"><X size={26} strokeWidth={1.9}/></button>
-        <div className="absolute inset-x-0 top-[16%] flex flex-col items-center px-4 text-center">
+      <div className="return-complete-layout relative mx-auto flex min-h-full w-full max-w-[480px] flex-col items-center">
+        <button type="button" autoFocus onClick={onClose} aria-label="반납 완료 화면 닫기" className="self-start ml-[6%] z-10 grid size-9 shrink-0 place-items-center text-[#222]"><X size={26} strokeWidth={1.9}/></button>
+        <div className="return-complete-heading flex w-full shrink-0 flex-col items-center px-4 text-center">
           <div className="relative flex h-[clamp(52px,10vh,80px)] w-full items-end justify-center" style={{fontSize:"clamp(24px,6.5vw,32px)",fontWeight:800,lineHeight:1}}>
             {[0,1].map(index => {
               const delay = 90 + index * 260;
@@ -673,10 +667,10 @@ function CampusReturnCompleteScreen({ onClose }: { onClose: () => void }) {
           </div>
           <h1 className="campus-display mt-[clamp(12px,2vh,22px)] whitespace-nowrap leading-tight" style={{fontSize:"clamp(36px,10vw,54px)",fontWeight:800}}>반납 완료!</h1>
         </div>
-        <div className="absolute inset-x-0 top-[40.5%] flex justify-center px-4">
+        <div className="return-complete-art flex w-full shrink-0 justify-center px-4">
           <img src={returnCompleteBag} alt="다회용기 반납 가방" draggable={false} className="h-auto w-[61%] max-w-[295px] select-none object-contain" style={{transform:`translateY(${bounce}px) rotate(${swing}deg)`,transformOrigin:"50% 78%",willChange:"transform"}}/>
         </div>
-        <div className="absolute inset-x-0 bottom-[11%] flex items-center justify-center gap-[3%] px-[8%]">
+        <div className="return-complete-note flex w-full shrink-0 items-center justify-center gap-[3%] px-[8%]">
           <img src={returnCompleteTurtle} alt="응원하는 보기 캐릭터" draggable={false} className="h-auto w-[31%] max-w-[130px] shrink-0 select-none object-contain"/>
           <p className="campus-display break-keep text-[#49a58f]" style={{fontSize:"clamp(12px,3.4vw,17px)",lineHeight:1.48}}>오늘도 좋은 하루 되세요.<br/>보기가 응원할게요!</p>
         </div>
@@ -715,13 +709,13 @@ function CampusRankingScreen({ motto, setMotto, onClose, onOrder }: { motto: str
   }, [onClose]);
   return (
     <section role="dialog" aria-modal="true" aria-label="그린캠퍼스 랭킹" className="app-scrollbar fixed inset-0 z-[60] overflow-x-hidden overflow-y-auto overscroll-contain text-black" style={{ background: "linear-gradient(180deg,#ffffff 0%,#e0fff8 32%,#baffef 100%)", scrollbarGutter: "stable" }}>
-      <div className="mx-auto min-h-full w-full max-w-[480px] px-[4.5%] pb-[max(32px,env(safe-area-inset-bottom))] pt-[max(58px,calc(env(safe-area-inset-top)+35px))]" style={{ paddingInline: "min(4.5vw, 22px)" }}>
+      <div className="mx-auto min-h-full w-full max-w-[480px] px-[4.5%] pb-[max(32px,env(safe-area-inset-bottom))] pt-[var(--app-top)]" style={{ paddingInline: "min(4.5vw, 22px)" }}>
         <header className="flex items-center gap-2 px-1.5">
           <button type="button" autoFocus aria-label="랭킹 화면 닫기" onClick={onClose} className="grid size-8 shrink-0 place-items-center text-[#202427]"><X size={27} strokeWidth={2}/></button>
           <h1 className="campus-display text-[20px] leading-none text-[#13a65e]">그린캠퍼스</h1>
           <img src={campusDashboardImages.sprout} alt="" className="h-[17px] w-[19px] object-contain"/>
         </header>
-        <p className="mt-9 px-5 pb-2 text-[13px]">다회용기 주문하고 커피차 받자! ☕</p>
+        <p className="mt-4 px-5 pb-2 text-[13px]">다회용기 주문하고 커피차 받자! ☕</p>
         <section className="relative isolate flex min-h-[145px] overflow-hidden rounded-[12px] bg-[#010a08] text-white shadow-[0_2px_4px_rgba(0,0,0,.24)]" style={{ aspectRatio: "2.48" }}>
           <img src={rankingImages.truck} alt="배민 커피차" className="pointer-events-none absolute bottom-0 right-0 z-0 h-[95%] w-[43%] object-contain object-right-bottom"/>
           <div className="relative z-10 flex w-[62%] flex-col justify-center py-3 pl-[5.5%]">
@@ -798,7 +792,7 @@ function CampusTogetherRoomDetail({ room, joined, onJoin, onClose }: { room: Cam
   return (
     <section role="dialog" aria-modal="true" aria-label="공동 배달 모집방 상세" className="fixed inset-0 z-[70] overflow-hidden bg-white text-black">
       <div className="mx-auto flex h-full w-full max-w-[480px] flex-col bg-white">
-        <header className="flex shrink-0 items-center justify-between px-[6%]" style={{ paddingTop: "max(58px,calc(env(safe-area-inset-top) + 35px))" }}>
+        <header className="flex shrink-0 items-center justify-between px-[6%]" style={{ paddingTop: "var(--app-top)" }}>
           <button type="button" aria-label="모집방 상세 닫기" onClick={onClose} className="grid size-8 place-items-center text-[#292929]"><X size={27} strokeWidth={1.8}/></button>
           <button type="button" aria-label="모집방 정보 공유하기" onClick={shareRoom} className="grid size-8 place-items-center text-[#292929]"><Share size={25} strokeWidth={1.8}/></button>
         </header>
@@ -817,7 +811,7 @@ function CampusTogetherRoomDetail({ room, joined, onJoin, onClose }: { room: Cam
           </div>
           {notice && <p role="status" className="mt-4 break-words text-center text-[12px] text-[#666]">{notice}</p>}
         </div>
-        <footer className="shrink-0 px-[3%] pt-3" style={{ paddingBottom: "max(24px,calc(env(safe-area-inset-bottom) + 10px))" }}>
+        <footer className="shrink-0 px-[3%] pt-3" style={{ paddingBottom: "var(--app-bottom)" }}>
           <button type="button" disabled={full && !joined} onClick={onJoin} className="campus-display min-h-[54px] w-full rounded-[13px] bg-[#4de6bd] text-[24px] text-white disabled:bg-[#c9d8d4]">{joined ? "채팅방 입장" : full ? "모집 완료" : "참여하기"}</button>
         </footer>
       </div>
@@ -880,7 +874,7 @@ function CampusTogetherRoomChat({ room, onBack }: { room: CampusTogetherRoom; on
   return (
     <section role="dialog" aria-modal="true" aria-label={room.title} className="fixed inset-0 z-[70] overflow-hidden bg-white text-black">
       <div className="relative mx-auto flex h-full w-full max-w-[480px] flex-col bg-white">
-        <header className="relative flex shrink-0 items-center justify-between gap-3 px-[5%] pb-3" style={{ paddingTop: "max(58px,calc(env(safe-area-inset-top) + 35px))" }}>
+        <header className="relative flex shrink-0 items-center justify-between gap-3 px-[5%] pb-3" style={{ paddingTop: "var(--app-top)" }}>
           <button type="button" aria-label="채팅방 뒤로가기" onClick={onBack} className="grid size-8 shrink-0 place-items-center"><ChevronLeft size={28} strokeWidth={1.8}/></button>
           <h1 className="campus-display min-w-0 flex-1 break-keep text-center text-[16px] leading-tight">{room.title}</h1>
           <button type="button" aria-label="채팅방 메뉴" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)} className="grid size-8 shrink-0 place-items-center"><Menu size={26} strokeWidth={1.8}/></button>
@@ -901,7 +895,7 @@ function CampusTogetherRoomChat({ room, onBack }: { room: CampusTogetherRoom; on
             {messages.map((message, index) => <div key={index} className="flex items-end justify-end gap-1.5 pl-[10%]"><span className="shrink-0 text-[12px] text-[#a5a5a5]">{message.time}</span>{message.kind === "image" ? <img src={message.content} alt="보낸 사진" className="max-h-[240px] max-w-[78%] rounded-[14px] object-contain"/> : <p className="max-w-[83%] whitespace-pre-wrap break-words rounded-[18px] rounded-tr-none border border-[#d6d6d6] bg-white px-[15px] py-[13px] text-[13px] leading-snug">{message.content}</p>}</div>)}
           </div>
         </div>
-        <footer className="shrink-0 border-t border-[#f1f1f1] bg-white px-[2.5%] pt-2" style={{ paddingBottom: "max(24px,env(safe-area-inset-bottom))" }}>
+        <footer className="shrink-0 border-t border-[#f1f1f1] bg-white px-[2.5%] pt-2" style={{ paddingBottom: "var(--app-bottom)" }}>
           {attachmentNotice && <p role="status" className="mb-1 text-center text-[11px] text-[#777]">{attachmentNotice}</p>}
           <form onSubmit={event => { event.preventDefault(); sendMessage(); }} className="flex min-h-[54px] items-center gap-2 rounded-full bg-[#f7f7f7] px-3 py-1.5">
             <input ref={fileInput} type="file" accept="image/*" hidden onChange={event => { attachImage(event.target.files?.[0]); event.target.value = ""; }}/>
@@ -967,7 +961,7 @@ function CampusChatScreen({ onClose }: { onClose: () => void }) {
     <>
     <section inert={selectedRoom !== null} aria-hidden={selectedRoom !== null} role="dialog" aria-modal="true" aria-label="그린캠퍼스 채팅" className="fixed inset-0 z-[60] overflow-hidden bg-white text-black">
       <div className="mx-auto flex h-full w-full max-w-[480px] flex-col overflow-hidden">
-        <header className="relative flex shrink-0 flex-col bg-white" style={{ height: "clamp(124px,24.6dvh,235px)", paddingTop: "max(58px,calc(env(safe-area-inset-top) + 35px))" }}>
+        <header className="relative flex shrink-0 flex-col bg-white" style={{ height: "clamp(76px,calc(var(--app-height) * .15),130px)", paddingTop: "var(--app-top)" }}>
           <div style={{ paddingInline: "min(4.5vw, 22px)" }}>
             <div className="flex items-center gap-2 px-1.5">
               <button type="button" aria-label="채팅 화면 닫기" onClick={onClose} className="grid size-8 shrink-0 place-items-center text-[#202427]"><X size={27} strokeWidth={2}/></button>
@@ -975,7 +969,7 @@ function CampusChatScreen({ onClose }: { onClose: () => void }) {
               <img src={campusDashboardImages.sprout} alt="" className="h-[17px] w-[19px] object-contain"/>
             </div>
           </div>
-          <img src={campusChatHero} alt="" draggable={false} className="pointer-events-none absolute right-[11%] top-[47%] w-[18%] max-w-[85px] select-none object-contain"/>
+          <img src={campusChatHero} alt="" draggable={false} className="pointer-events-none absolute right-[11%] bottom-2 w-[15%] max-w-[64px] select-none object-contain"/>
         </header>
         <div role="tablist" aria-label="채팅 메뉴" className="relative z-10 grid shrink-0 grid-cols-2 text-[13px] font-bold">
           <button id="campus-school-chat-tab" type="button" role="tab" aria-selected={tab === "school"} aria-controls="campus-chat-panel" onClick={() => setTab("school")} className={`relative h-[34px] rounded-t-[11px] ${tab === "school" ? "bg-[#b6faeb]" : "bg-[#f5f5f5]"}`}>
@@ -1004,7 +998,7 @@ function CampusChatScreen({ onClose }: { onClose: () => void }) {
                 ))}
               </div>
             </div>
-            <footer className="shrink-0 px-[4%] pt-2" style={{ paddingBottom: "max(16px,env(safe-area-inset-bottom))" }}>
+            <footer className="shrink-0 px-[4%] pt-2" style={{ paddingBottom: "var(--app-bottom)" }}>
               <form className="flex items-center gap-2 rounded-full border border-[#d8e9e3] bg-white px-3 py-1.5 shadow-[0_2px_6px_rgba(0,0,0,0.04)]" onSubmit={event => { event.preventDefault(); sendMessage(); }}>
                 <input aria-label="채팅 메시지 입력" type="text" maxLength={500} value={draft} onChange={event => setDraft(event.target.value)} onKeyDown={event => { if (event.key === "Enter" && (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229)) event.preventDefault(); }} placeholder="메시지를 입력해주세요" className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[16px] outline-none placeholder:text-[#a3aaa7]" />
                 <button type="submit" aria-label="메시지 보내기" disabled={!draft.trim()} className="grid size-9 shrink-0 place-items-center rounded-full bg-[#22b98e] text-white disabled:bg-[#d9e5e1] disabled:text-white"><Send size={18} strokeWidth={2}/></button>
@@ -1085,7 +1079,7 @@ function CampusLoungeScreen({ dormitory, onClose }: { dormitory: string; onClose
   return (
     <section role="dialog" aria-modal="true" aria-label={`${dormName} 휴게실 현황`} className="fixed inset-0 z-[60] overflow-hidden bg-white text-black">
       <div className="relative mx-auto flex h-full w-full max-w-[480px] flex-col overflow-hidden bg-white">
-        <header className="shrink-0 bg-white px-[7%] pb-3.5 pt-[max(58px,calc(env(safe-area-inset-top)+35px))]">
+        <header className="shrink-0 bg-white px-[7%] pb-3.5 pt-[var(--app-top)]">
           <div className="flex items-center gap-1.5">
             <h1 className="campus-display text-[24px] leading-none text-[#13a65e]">그린캠퍼스</h1>
             <img src={campusDashboardImages.sprout} alt="" className="h-[25px] w-[29px] object-contain" />
@@ -1128,20 +1122,20 @@ function CampusLoungeScreen({ dormitory, onClose }: { dormitory: string; onClose
             })}
           </svg>
         </div>
-        <footer className="relative z-10 -mt-2 shrink-0 rounded-t-[36px] bg-white px-[8%] pb-[max(20px,env(safe-area-inset-bottom))] pt-3.5">
+        <footer className="relative z-10 -mt-2 shrink-0 rounded-t-[36px] bg-white px-[8%] pb-[var(--app-bottom)] pt-3.5">
           <button type="button" disabled={selected === null} onClick={confirm} className="campus-display flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#53d0c2] px-3 py-2 text-[18px] text-white disabled:bg-[#b6dfd8]">{selected === null ? "좌석을 선택해주세요" : `${selected}번 좌석, 예약할게요`}</button>
           <button type="button" onClick={() => setSelected(null)} className="campus-display mt-2.5 w-full py-1 text-center text-[15px] text-[#a0a0a0]">다른 좌석으로 다시 선택할게요</button>
         </footer>
         {completed && <div className="absolute inset-0 z-20 flex items-end" role="dialog" aria-modal="true" aria-label="좌석 예약 완료">
           <div className="absolute inset-0" aria-hidden="true"/>
-          <section className="relative flex min-h-[45%] w-full flex-col rounded-t-[40px] bg-white px-[8%] pb-[max(30px,env(safe-area-inset-bottom))] pt-3 shadow-[0_-3px_14px_rgba(0,0,0,.06)]">
+          <section className="relative flex min-h-[45%] max-h-full w-full flex-col overflow-y-auto rounded-t-[40px] bg-white px-[8%] pb-[var(--app-bottom)] pt-3 shadow-[0_-3px_14px_rgba(0,0,0,.06)]">
             <span className="mx-auto h-1 w-16 rounded-full bg-[#d6d6d6]"/>
-            <div className="mt-10 grid grid-cols-[58%_42%] items-center gap-0">
+            <div className="mt-5 grid grid-cols-[58%_42%] items-center gap-0">
               <div className="min-w-0"><h2 className="campus-display break-keep text-[clamp(22px,7.2vw,34px)] leading-[1.1]">예약이<br/>완료되었어요</h2><p className="mt-3 break-keep text-[12px] leading-snug">이용 후 미반납 시 10일간 좌석 예약을 이용할 수 없어요.</p></div>
               <img src={loungeSeatAssets.complete} alt="예약을 완료한 거북이 캐릭터" className="h-auto w-full object-contain"/>
             </div>
             <div className="mt-3 self-start rounded-full bg-[#e7e7e7] px-3.5 py-2 text-[12px]"><b>{dormName}</b> : {completed.floor}층 {completed.seat}번 좌석</div>
-            <div className="flex flex-1 items-end justify-center pt-12"><button type="button" onClick={onClose} autoFocus className="campus-display flex min-h-[48px] items-center justify-center gap-2 rounded-[16px] bg-black px-6 py-3 text-[20px] text-white">홈으로 돌아가기 <ChevronRight size={23} strokeWidth={1.8}/></button></div>
+            <div className="flex flex-1 shrink-0 items-end justify-center pt-6"><button type="button" onClick={onClose} autoFocus className="campus-display flex min-h-[48px] items-center justify-center gap-2 rounded-[16px] bg-black px-6 py-3 text-[20px] text-white">홈으로 돌아가기 <ChevronRight size={23} strokeWidth={1.8}/></button></div>
           </section>
         </div>}
       </div>
@@ -1179,7 +1173,7 @@ const campusGameDropMotion = (progress: number) => {
 };
 
 function CampusGameMachine({ shaking, progress, onDraw }: { shaking: boolean; progress: number; onDraw: () => void }) {
-  return <div className="relative mx-auto w-full max-w-[270px]" style={{aspectRatio:"300 / 500",width:"min(100%, 270px, max(190px, calc(60dvh - 198px)))"}}>
+  return <div className="relative mx-auto w-full max-w-[270px]" style={{aspectRatio:"300 / 500",width:"min(100%, 270px, max(145px, calc((var(--app-height) - 250px) * .52)))"}}>
     <svg viewBox="0 0 300 500" className="block h-full w-full" aria-hidden="true">
       <defs>
         <linearGradient id="cg-machine" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#05c9b5"/><stop offset="1" stopColor="#2c978e"/></linearGradient>
@@ -1372,13 +1366,13 @@ function CampusMenuGameScreen({ dormitory, onClose, onOrder }: { dormitory: stri
   const filling = stage === "recommend" || stage === "adding" || stage === "added";
   return <section role="dialog" aria-modal="true" aria-label="오늘의 추천메뉴 뽑기" className="fixed inset-0 z-[60] overflow-hidden bg-white">
     <div className="relative mx-auto flex h-full w-full max-w-[480px] flex-col overflow-hidden text-white" style={{background:"linear-gradient(180deg,#62d8cf 0%,#65d9d0 52%,#a7e9e3 78%,#f7fbfb 100%)"}}>
-      <header className="relative z-10 shrink-0 px-[7%] pt-[max(58px,calc(env(safe-area-inset-top)+35px))]">
+      <header className="relative z-10 shrink-0 px-[7%] pt-[var(--app-top)]">
         <div className="flex items-center gap-1.5"><h1 className="campus-display text-[24px] leading-none text-[#13a65e]">그린캠퍼스</h1><img src={campusDashboardImages.sprout} alt="" className="h-[25px] w-[29px] object-contain"/></div>
         <div className="relative mt-5 flex h-8 items-center justify-center"><button type="button" aria-label="뒤로가기" onClick={back} className="absolute -left-1 grid size-9 place-items-center"><ChevronLeft size={28} strokeWidth={2.3}/></button><h2 className="campus-display px-9 text-center text-[17px] leading-tight">{filling ? "추천메뉴 채우기" : "오늘의 추천메뉴 뽑기"}</h2></div>
       </header>
-      <div ref={gameScrollRef} className="app-scrollbar relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain" style={{scrollbarGutter:"stable"}}>
+      <div ref={gameScrollRef} className="campus-game-scroll app-scrollbar relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain" style={{scrollbarGutter:"stable"}}>
         {(stage === "dropping" || stage === "result" || filling) && <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden"><div className="absolute -top-[12%] left-[13%] aspect-square w-[60%] -rotate-[25deg] rounded-full opacity-[.16]" style={{background:"linear-gradient(#3bc3b6 50%,#e3fffa 50%)"}}/><div className="absolute left-[34%] top-[34%] aspect-square w-[42%] rotate-[-36deg] rounded-full opacity-[.15]" style={{background:"linear-gradient(#c4fff8 50%,#42c6b8 50%)"}}/><div className="absolute left-[10%] top-[60%] aspect-square w-[54%] rotate-[10deg] rounded-full opacity-[.13]" style={{background:"linear-gradient(#30bcaf 50%,#d9fff9 50%)"}}/></div>}
-        {showingMachine && <div className="relative flex min-h-full flex-col items-center justify-evenly gap-3 px-[7%] pb-[max(20px,env(safe-area-inset-bottom))] pt-7">
+        {showingMachine && <div className="relative flex min-h-full flex-col items-center justify-evenly gap-3 px-[7%] pb-[var(--app-bottom)] pt-7">
           <div className="text-center"><h2 className="campus-display text-[clamp(25px,7.8vw,34px)] leading-[1.1]">오늘의<br/>추천메뉴 뽑기</h2><p className="mt-1.5 text-[13px] leading-snug">같은 기숙사 학생들이 추천한<br/>오늘의 메뉴들이에요!</p></div>
           <CampusGameMachine shaking={stage === "shaking"} progress={progress} onDraw={draw}/>
           <button type="button" disabled={busy} onClick={()=>setStage("recommend")} className="campus-display flex min-h-[40px] items-center justify-center gap-2 rounded-[10px] bg-[#292929] px-6 py-2.5 text-[15px] text-white disabled:opacity-60">내 추천메뉴 채우러가기 <ChevronRight size={20} strokeWidth={1.8}/></button>
@@ -1387,11 +1381,11 @@ function CampusMenuGameScreen({ dormitory, onClose, onOrder }: { dormitory: stri
           <h2 className="campus-display text-center text-[clamp(25px,7.4vw,34px)] leading-[1.15]">오늘의 추천메뉴<br/>뽑는 중...</h2><CampusGameCapsule opened={false} menu={menu} progress={progress}/>
           <div role="progressbar" aria-label="추천메뉴 뽑는 중" className="h-[24px] w-[62%] overflow-hidden rounded-full bg-white shadow-inner"><div className="h-full rounded-full bg-[#45c7bc]" style={{width:`${progress*100}%`}}/></div>
         </div>}
-        {stage === "result" && <div key="result" style={{opacity:.65+.35*campusMotionClamp(progress/.12)}} className="relative flex min-h-full flex-col items-center justify-evenly gap-5 px-[7%] pb-[max(24px,env(safe-area-inset-bottom))] pt-10" aria-live="polite">
+        {stage === "result" && <div key="result" style={{opacity:.65+.35*campusMotionClamp(progress/.12)}} className="relative flex min-h-full flex-col items-center justify-evenly gap-5 px-[7%] pb-[var(--app-bottom)] pt-10" aria-live="polite">
           <h2 className="campus-display text-center text-[clamp(25px,7.6vw,34px)] leading-[1.12]">추천메뉴를<br/>뽑았어요!</h2><CampusGameCapsule opened menu={menu} progress={progress}/>
           <div className="flex flex-col items-center gap-3"><button type="button" onClick={onOrder} disabled={busy} className="campus-display flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] bg-[#292929] px-5 py-2.5 text-[15px] text-white">좋아요! 지금 주문하러 가기 <ChevronRight size={20} strokeWidth={1.8}/></button><button type="button" onClick={draw} disabled={busy} className="campus-display py-1.5 text-[15px] text-[#567a77]">한 번 더 뽑아볼래요</button></div>
         </div>}
-        {(stage === "recommend" || stage === "adding") && <form key="recommend" className="relative flex min-h-full flex-col items-center justify-evenly gap-5 px-[7%] pb-[max(28px,env(safe-area-inset-bottom))] pt-6" onSubmit={e=>{e.preventDefault();save();}}>
+        {(stage === "recommend" || stage === "adding") && <form key="recommend" className="relative flex min-h-full flex-col items-center justify-evenly gap-5 px-[7%] pb-[var(--app-bottom)] pt-6" onSubmit={e=>{e.preventDefault();save();}}>
           <div className="text-center"><h2 className="campus-display text-[clamp(26px,7.7vw,34px)] leading-[1.14]">내가<br/>추천하는 메뉴를<br/>입력해보세요!</h2><p className="mt-3 text-[13px] leading-snug">입력한 메뉴는 캡슐 안에 담겨져<br/>다른 기숙사생들이 뽑아볼 수 있어요!</p></div>
           <div className="relative w-[80%] max-w-[265px]" style={{filter:"drop-shadow(0 5px 3px rgba(0,70,65,.30))",opacity:stage === "adding" ? 1-campusMotionEase(progress/.20):1}}>
             <div className="relative flex h-[48px] items-center bg-[#f1f1f1] pl-3 pr-8" style={{clipPath:"polygon(0 0,84% 0,100% 55%,100% 100%,0 100%)"}}>
@@ -1403,7 +1397,7 @@ function CampusMenuGameScreen({ dormitory, onClose, onOrder }: { dormitory: stri
           <CampusRecommendCapsule mode={stage === "adding" ? "adding" : "open"} progress={progress} menu={addedMenu}/>
           <button type="submit" disabled={stage === "adding" || !draft.trim()} className="campus-display relative flex min-h-[42px] w-[82%] max-w-[280px] items-center justify-center rounded-[10px] bg-[#292929] px-8 py-2.5 text-[16px] text-white disabled:opacity-70">{stage === "adding" ? "캡슐에 담는 중..." : "추가하기"}<span aria-hidden="true" className="absolute right-4 text-[27px] font-normal leading-none">+</span></button>
         </form>}
-        {stage === "added" && <div key="added" className="relative flex min-h-full flex-col items-center justify-evenly gap-5 px-[7%] pb-[max(30px,env(safe-area-inset-bottom))] pt-8" aria-live="polite">
+        {stage === "added" && <div key="added" className="relative flex min-h-full flex-col items-center justify-evenly gap-5 px-[7%] pb-[var(--app-bottom)] pt-8" aria-live="polite">
           <div className="text-center"><h2 className="campus-display text-[clamp(26px,7.7vw,34px)] leading-[1.14]">추천메뉴가<br/>추가 되었어요!</h2><p className="mt-3 text-[13px] leading-snug">입력한 메뉴는 캡슐 안에 담겨져<br/>다른 기숙사생들이 뽑아볼 수 있어요!</p></div>
           <CampusRecommendCapsule mode="closed" progress={1} menu={addedMenu}/>
           <div role="status" className="campus-display flex max-w-full items-center gap-2 rounded-full bg-white/60 px-4 py-3 text-[13px] leading-snug text-[#565c5b]"><span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#55d3c7] text-white"><Check size={14} strokeWidth={3}/></span><span className="break-all">{addedMenu}{/[가-힣]$/.test(addedMenu) ? ((addedMenu.charCodeAt(addedMenu.length-1)-0xac00)%28 ? "이" : "가") : "이(가)"} 캡슐에 추가 되었어요!</span></div>
@@ -1454,7 +1448,7 @@ function CampusDashboard({ dormitory }: { dormitory: string }) {
   return (
     <>
     <main inert={returnOpen || rankingOpen || chatOpen || loungeOpen || gameOpen} className="app-page-scroll app-scrollbar bg-white pb-4">
-      <div className="mx-auto w-full max-w-[480px] pt-[max(16px,env(safe-area-inset-top))]">
+      <div className="mx-auto w-full max-w-[480px] pt-[var(--app-top)]">
         <header className="mx-[8%] flex h-10 items-center justify-between">
           <div className="flex items-center gap-1">
             <h1 className="campus-display text-[20px] leading-none text-[#13a65e]">그린캠퍼스</h1>
@@ -1538,6 +1532,27 @@ function CampusDashboard({ dormitory }: { dormitory: string }) {
 }
 
 export default function App() {
+  // The visual viewport follows mobile browser chrome and the on-screen keyboard.
+  useEffect(() => {
+    const root = document.documentElement;
+    const viewport = window.visualViewport;
+    const update = () => {
+      const normalScale = !viewport || Math.abs(viewport.scale - 1) < 0.02;
+      root.style.setProperty("--app-height", normalScale && viewport ? `${Math.round(viewport.height)}px` : "100dvh");
+      root.style.setProperty("--app-offset-top", normalScale && viewport ? `${Math.max(0, Math.round(viewport.offsetTop))}px` : "0px");
+    };
+    update();
+    window.addEventListener("resize", update);
+    viewport?.addEventListener("resize", update);
+    viewport?.addEventListener("scroll", update);
+    return () => {
+      window.removeEventListener("resize", update);
+      viewport?.removeEventListener("resize", update);
+      viewport?.removeEventListener("scroll", update);
+      root.style.removeProperty("--app-height");
+      root.style.removeProperty("--app-offset-top");
+    };
+  }, []);
   const [query, setQuery] = useState("");
   const [activeTab, setActiveTab] = useState("홈");
   const [activeMenu, setActiveMenu] = useState("음식배달");
@@ -1565,7 +1580,7 @@ export default function App() {
   };
 
   return (
-    <div className="h-dvh w-full overflow-hidden bg-[#f5f6f7] text-[#17191b]">
+    <div className="h-full w-full overflow-hidden bg-[#f5f6f7] text-[#17191b]">
       {activeTab === "그린캠퍼스" ? (
         campusView === "dashboard" ? (
           <CampusDashboard dormitory={dormitory} />
@@ -1612,8 +1627,8 @@ export default function App() {
       ) : (
         <div className="app-page-scroll app-scrollbar bg-[#f5f6f7]">
           <header className="bg-[#e6fff8]">
-        <div className="w-full pb-4 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] pt-[max(20px,calc(env(safe-area-inset-top)+12px))] sm:px-6 lg:px-10">
-          <div className="mt-8 flex min-h-11 items-center justify-between px-0.5">
+        <div className="w-full pb-4 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] pt-[var(--app-top)] sm:px-6 lg:px-10">
+          <div className="flex min-h-11 items-center justify-between px-0.5">
             <button className="flex items-center gap-1 text-[15px] font-extrabold">
               기숙사
               <ChevronDown size={14} strokeWidth={3} />
@@ -1804,7 +1819,7 @@ export default function App() {
       )}
 
       {activeTab === "그린캠퍼스" && campusView !== "intro" && campusView !== "dashboard" ? null : (
-        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-[#e8e8e8] bg-white/95 pb-[max(10px,env(safe-area-inset-bottom))] pl-[max(4px,env(safe-area-inset-left))] pr-[max(4px,env(safe-area-inset-right))] backdrop-blur-xl">
+        <nav className="app-bottom-nav fixed inset-x-0 bottom-0 z-30 border-t border-[#e8e8e8] bg-white/95 pb-[var(--app-bottom)] pl-[max(4px,env(safe-area-inset-left))] pr-[max(4px,env(safe-area-inset-right))] backdrop-blur-xl">
           <div className="grid h-[54px] w-full grid-cols-6 items-stretch px-1 pt-2">
           {navItems.map(({ label, icon: Icon, image }) => {
             const active = activeTab === label;
