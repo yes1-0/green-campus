@@ -141,8 +141,9 @@ function GreenCampusScreen({
         "--figma-make-local-effect-type": "DROP_SHADOW",
         boxShadow: "rgba(0, 0, 0, 0.25) 0px 4px 4px 0px",
       }}
-      className="campus-intro app-page-scroll app-scrollbar bg-white pb-6 pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] pt-[var(--app-top)]"
+      className="campus-refresh-scroll campus-intro app-page-scroll app-scrollbar bg-white pb-6 pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] pt-[var(--app-top)]"
     >
+      <CampusPullRefresh />
       <div className="flex items-center gap-1.5 px-1">
         <h1
           style={{ fontFamily: '"Campus Hanna Eleven", "BM HANNA 11yrs old OTF", "BM HANNA 11yrs old", "BM HANNA 11yrs old:Regular", "Black Han Sans", sans-serif', fontWeight: 400, fontStyle: "normal", backgroundColor: "rgb(255, 255, 255)" }}
@@ -272,7 +273,8 @@ function StudentVerificationScreen({
   }, [alreadyVerified]);
 
   return (
-    <main className="campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
+    <main className="campus-refresh-scroll campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
+      <CampusPullRefresh />
       <button
         type="button"
         onClick={onClose}
@@ -371,7 +373,8 @@ function DormitorySetupScreen({
   ];
 
   return (
-    <main className="campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
+    <main className="campus-refresh-scroll campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
+      <CampusPullRefresh />
       <button
         type="button"
         onClick={onClose}
@@ -507,7 +510,8 @@ function ProfileSetupScreen({
   };
 
   return (
-    <main className="campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
+    <main className="campus-refresh-scroll campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
+      <CampusPullRefresh />
       <button
         type="button"
         onClick={onClose}
@@ -635,7 +639,8 @@ function CampusReturnScreen({ dormitory, time, onClose }: { dormitory: string; t
     return () => window.removeEventListener("keydown", handleKey);
   }, [onClose]);
   return (
-    <section role="dialog" aria-modal="true" aria-label="다회용기 반납하기" className="app-scrollbar fixed inset-0 z-[60] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#f2f5f4] text-black" style={{ scrollbarGutter: "stable" }}>
+    <section role="dialog" aria-modal="true" aria-label="다회용기 반납하기" className="campus-refresh-scroll app-scrollbar fixed inset-0 z-[60] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#f2f5f4] text-black" style={{ scrollbarGutter: "stable" }}>
+      <CampusPullRefresh />
       <div className="mx-auto min-h-full w-full max-w-[480px] pb-[max(54px,env(safe-area-inset-bottom))]">
         <header className="relative flex items-center justify-center px-12 pt-[var(--app-top)]">
           <button type="button" autoFocus onClick={onClose} aria-label="반납 화면 닫기" className="absolute left-[5%] top-[calc(var(--app-top)_-_7px)] grid size-9 place-items-center text-[#222]"><X size={26} strokeWidth={1.9}/></button>
@@ -703,7 +708,8 @@ function CampusReturnCompleteScreen({ onClose }: { onClose: () => void }) {
   const swing = Math.sin(elapsed / 1000 * Math.PI * 3.0) * 3.5 * (1 - clamp(elapsed / 3600));
   const bounce = -Math.abs(Math.sin(elapsed / 1000 * Math.PI * 1.5)) * 4 * (1 - clamp(elapsed / 3600));
   return (
-    <section role="dialog" aria-modal="true" aria-label="다회용기 반납 완료" className="app-scrollbar fixed inset-0 z-[60] overflow-x-hidden overflow-y-auto overscroll-contain text-black" style={{ background: "linear-gradient(180deg,#75ffda 0%,#b0ffea 55%,#e0fff8 100%)" }}>
+    <section role="dialog" aria-modal="true" aria-label="다회용기 반납 완료" className="campus-refresh-scroll app-scrollbar fixed inset-0 z-[60] overflow-x-hidden overflow-y-auto overscroll-contain text-black" style={{ background: "linear-gradient(180deg,#75ffda 0%,#b0ffea 55%,#e0fff8 100%)" }}>
+      <CampusPullRefresh />
       <div className="return-complete-layout relative mx-auto flex min-h-full w-full max-w-[480px] flex-col items-center">
         <button type="button" autoFocus onClick={onClose} aria-label="반납 완료 화면 닫기" className="self-start ml-[6%] z-10 grid size-9 shrink-0 place-items-center text-[#222]"><X size={26} strokeWidth={1.9}/></button>
         <div className="return-complete-heading flex w-full shrink-0 flex-col items-center px-4 text-center">
@@ -759,7 +765,8 @@ function CampusRankingScreen({ motto, setMotto, onClose, onOrder }: { motto: str
     return () => window.removeEventListener("keydown", handler);
   }, [onClose]);
   return (
-    <section role="dialog" aria-modal="true" aria-label="그린캠퍼스 랭킹" className="app-scrollbar fixed inset-0 z-[60] overflow-x-hidden overflow-y-auto overscroll-contain text-black" style={{ background: "linear-gradient(180deg,#ffffff 0%,#e0fff8 32%,#baffef 100%)", scrollbarGutter: "stable" }}>
+    <section role="dialog" aria-modal="true" aria-label="그린캠퍼스 랭킹" className="campus-refresh-scroll app-scrollbar fixed inset-0 z-[60] overflow-x-hidden overflow-y-auto overscroll-contain text-black" style={{ background: "linear-gradient(180deg,#ffffff 0%,#e0fff8 32%,#baffef 100%)", scrollbarGutter: "stable" }}>
+      <CampusPullRefresh disabled={editing} />
       <div className="mx-auto min-h-full w-full max-w-[480px] px-[4.5%] pb-[max(32px,env(safe-area-inset-bottom))] pt-[var(--app-top)]" style={{ paddingInline: "min(4.5vw, 22px)" }}>
         <header className="flex items-center gap-2 px-1.5">
           <button type="button" autoFocus aria-label="랭킹 화면 닫기" onClick={onClose} className="grid size-8 shrink-0 place-items-center text-[#202427]"><X size={27} strokeWidth={2}/></button>
@@ -847,7 +854,8 @@ function CampusTogetherRoomDetail({ room, joined, onJoin, onClose }: { room: Cam
           <button type="button" aria-label="모집방 상세 닫기" onClick={onClose} className="grid size-8 place-items-center text-[#292929]"><X size={27} strokeWidth={1.8}/></button>
           <button type="button" aria-label="모집방 정보 공유하기" onClick={shareRoom} className="grid size-8 place-items-center text-[#292929]"><Share size={25} strokeWidth={1.8}/></button>
         </header>
-        <div className="app-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-[5%] pb-6 pt-[10px]" style={{ scrollbarGutter: "stable" }}>
+        <div className="campus-refresh-scroll app-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-[5%] pb-6 pt-[10px]" style={{ scrollbarGutter: "stable" }}>
+          <CampusPullRefresh />
           <div className="flex flex-col items-center text-center">
             <img src={campusRoomDetailAvatar} alt="모집방 프로필" draggable={false} className="aspect-square w-[30%] min-w-[100px] max-w-[128px] rounded-[28%] object-cover"/>
             <h1 className="campus-display mt-[20px] break-keep text-[22px] leading-snug">{room.title}</h1>
@@ -931,7 +939,8 @@ function CampusTogetherRoomChat({ room, onBack }: { room: CampusTogetherRoom; on
           <button type="button" aria-label="채팅방 메뉴" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)} className="grid size-8 shrink-0 place-items-center"><Menu size={26} strokeWidth={1.8}/></button>
           {menuOpen && <div className="absolute right-[5%] top-full z-20 min-w-[160px] rounded-xl border border-[#eee] bg-white p-4 text-[13px] shadow-lg"><p className="font-bold">채팅방 정보</p><p className="mt-2 text-[#666]">{room.dormitory}</p><p className="mt-1 text-[#666]">참여 인원 {room.current}/{room.capacity}명</p><button type="button" onClick={() => setMenuOpen(false)} className="mt-3 w-full rounded-lg bg-[#f4f4f4] py-2">닫기</button></div>}
         </header>
-        <div ref={list} role="log" aria-live="polite" aria-label="공동 배달 채팅 메시지" className="app-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-[2.5%] pb-4 pt-[30px]" style={{ scrollbarGutter: "stable" }}>
+        <div ref={list} role="log" aria-live="polite" aria-label="공동 배달 채팅 메시지" className="campus-refresh-scroll app-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-[2.5%] pb-4 pt-[30px]" style={{ scrollbarGutter: "stable" }}>
+          <CampusPullRefresh disabled={menuOpen} />
           <div className="mb-[17px] flex justify-center"><span className="rounded-full bg-[#292929] px-[13px] py-[6px] text-[13px] text-white">{showDemo ? "2026. 11. 27" : new Date().toLocaleDateString("ko-KR")}</span></div>
           {showDemo && <div className="flex flex-col gap-[18px]">
             <div className="flex items-start gap-2">
@@ -1034,7 +1043,8 @@ function CampusChatScreen({ onClose }: { onClose: () => void }) {
         </div>
         <div id="campus-chat-panel" role="tabpanel" aria-labelledby={tab === "school" ? "campus-school-chat-tab" : "campus-together-chat-tab"} className="flex min-h-0 flex-1 flex-col" style={{ background: "linear-gradient(180deg,#2ec8a0 0%,#baffee 31%,#e0fff7 72%,#ffffff 100%)" }}>
           {tab === "school" ? <>
-            <div ref={messageList} role="log" aria-live="polite" aria-label="우리 학교 채팅 메시지" className="app-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-[4%] pb-5 pt-[18px]" style={{ scrollbarGutter: "stable" }}>
+            <div ref={messageList} role="log" aria-live="polite" aria-label="우리 학교 채팅 메시지" className="campus-refresh-scroll app-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-[4%] pb-5 pt-[18px]" style={{ scrollbarGutter: "stable" }}>
+              <CampusPullRefresh />
               <div className="flex flex-col gap-[14px]">
                 {campusChatGreetings.map((text,index) => (
                   <div key={text} className="flex items-start gap-[10px]">
@@ -1056,7 +1066,8 @@ function CampusChatScreen({ onClose }: { onClose: () => void }) {
               </form>
               <p className="mt-3 flex items-center justify-center gap-1 text-center text-[10px] leading-snug text-[#a5aaa8]"><Info size={11} className="shrink-0"/>타인에게 불쾌감을 주는 표현이나 욕설을 사용할 시 이용이 제한돼요</p>
             </footer>
-          </> : <div className="app-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-[7.6%] pb-8 pt-[7%]" aria-label="공동 배달 모집 목록" style={{ scrollbarGutter: "stable", background: "linear-gradient(180deg,#2ec8a0 0%,#a6eedc 36%,#ddfaf3 76%,#ffffff 100%)" }}>
+          </> : <div className="campus-refresh-scroll app-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-[7.6%] pb-8 pt-[7%]" aria-label="공동 배달 모집 목록" style={{ scrollbarGutter: "stable", background: "linear-gradient(180deg,#2ec8a0 0%,#a6eedc 36%,#ddfaf3 76%,#ffffff 100%)" }}>
+            <CampusPullRefresh />
             <ul className="m-0 flex list-none flex-col gap-[14px] p-0">
               {rooms.map((room, index) => (
                 <li key={room.title}><button type="button" onClick={() => { setRoomIndex(index); setRoomChatOpen(joinedRooms.includes(room.title)); }} className="flex min-h-[66px] w-full items-center gap-[14px] rounded-[22px] px-[14px] py-[9px] text-left" style={{ backgroundColor: `rgba(255,255,255,${1 - index * 0.055})` }}>
@@ -1147,7 +1158,8 @@ function CampusLoungeScreen({ dormitory, onClose }: { dormitory: string; onClose
             <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full border border-[#777] bg-white"/>예약가능</span>
           </div>
         </header>
-        <div className="app-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain bg-[#e7e7e7]" style={{scrollbarGutter: "stable"}}>
+        <div className="campus-refresh-scroll app-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain bg-[#e7e7e7]" style={{scrollbarGutter: "stable"}}>
+          <CampusPullRefresh disabled={completed !== null} />
           <svg viewBox="42 468 782 1020" className="block h-auto w-full" aria-label={`${floor}층 좌석 배치도`}>
             <defs><filter id="campus-seat-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2" floodColor="#000000" floodOpacity="0.22"/></filter></defs>
             {loungeSeats.map(seat => {
@@ -1179,7 +1191,8 @@ function CampusLoungeScreen({ dormitory, onClose }: { dormitory: string; onClose
         </footer>
         {completed && <div className="absolute inset-0 z-20 flex items-end" role="dialog" aria-modal="true" aria-label="좌석 예약 완료">
           <div className="absolute inset-0" aria-hidden="true"/>
-          <section className="relative flex min-h-[45%] max-h-full w-full flex-col overflow-y-auto rounded-t-[40px] bg-white px-[8%] pb-[var(--app-bottom)] pt-3 shadow-[0_-3px_14px_rgba(0,0,0,.06)]">
+          <section className="campus-refresh-scroll relative flex min-h-[45%] max-h-full w-full flex-col overflow-y-auto rounded-t-[40px] bg-white px-[8%] pb-[var(--app-bottom)] pt-3 shadow-[0_-3px_14px_rgba(0,0,0,.06)]">
+            <CampusPullRefresh />
             <span className="mx-auto h-1 w-16 rounded-full bg-[#d6d6d6]"/>
             <div className="mt-5 grid grid-cols-[58%_42%] items-center gap-0">
               <div className="min-w-0"><h2 className="campus-display break-keep text-[clamp(22px,7.2vw,34px)] leading-[1.1]">예약이<br/>완료되었어요</h2><p className="mt-3 break-keep text-[12px] leading-snug">이용 후 미반납 시 10일간 좌석 예약을 이용할 수 없어요.</p></div>
@@ -1421,7 +1434,8 @@ function CampusMenuGameScreen({ dormitory, onClose, onOrder }: { dormitory: stri
         <div className="flex items-center gap-1.5"><h1 className="campus-display text-[24px] leading-none text-[#13a65e]">그린캠퍼스</h1><img src={campusDashboardImages.sprout} alt="" className="h-[25px] w-[29px] object-contain"/></div>
         <div className="relative mt-5 flex h-8 items-center justify-center"><button type="button" aria-label="뒤로가기" onClick={back} className="absolute -left-1 grid size-9 place-items-center"><ChevronLeft size={28} strokeWidth={2.3}/></button><h2 className="campus-display px-9 text-center text-[17px] leading-tight">{filling ? "추천메뉴 채우기" : "오늘의 추천메뉴 뽑기"}</h2></div>
       </header>
-      <div ref={gameScrollRef} className="campus-game-scroll app-scrollbar relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain" style={{scrollbarGutter:"stable"}}>
+      <div ref={gameScrollRef} className="campus-refresh-scroll campus-game-scroll app-scrollbar relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain" style={{scrollbarGutter:"stable"}}>
+        <CampusPullRefresh disabled={busy || stage === "adding"} />
         {(stage === "dropping" || stage === "result" || filling) && <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden"><div className="absolute -top-[12%] left-[13%] aspect-square w-[60%] -rotate-[25deg] rounded-full opacity-[.16]" style={{background:"linear-gradient(#3bc3b6 50%,#e3fffa 50%)"}}/><div className="absolute left-[34%] top-[34%] aspect-square w-[42%] rotate-[-36deg] rounded-full opacity-[.15]" style={{background:"linear-gradient(#c4fff8 50%,#42c6b8 50%)"}}/><div className="absolute left-[10%] top-[60%] aspect-square w-[54%] rotate-[10deg] rounded-full opacity-[.13]" style={{background:"linear-gradient(#30bcaf 50%,#d9fff9 50%)"}}/></div>}
         {showingMachine && <div className="relative flex min-h-full flex-col items-center justify-evenly gap-3 px-[7%] pb-[var(--app-bottom)] pt-7">
           <div className="text-center"><h2 className="campus-display text-[clamp(25px,7.8vw,34px)] leading-[1.1]">오늘의<br/>추천메뉴 뽑기</h2><p className="mt-1.5 text-[13px] leading-snug">같은 기숙사 학생들이 추천한<br/>오늘의 메뉴들이에요!</p></div>
@@ -1459,7 +1473,7 @@ function CampusMenuGameScreen({ dormitory, onClose, onOrder }: { dormitory: stri
   </section>;
 }
 
-/** Pull-to-refresh for the two main scroll containers. No page reload or state loss. */
+/** Shared pull-to-refresh for vertical app screens. No document reload or state loss. */
 function CampusPullRefresh({ disabled = false, onRefresh }: { disabled?: boolean; onRefresh?: () => void }) {
   const stripRef = useRef<HTMLDivElement>(null);
   const riderRef = useRef<HTMLDivElement>(null);
@@ -1522,11 +1536,18 @@ function CampusPullRefresh({ disabled = false, onRefresh }: { disabled?: boolean
         const closeEase = close*close*(3-2*close);
         draw((h + (80 - h)*rise)*(1-closeEase), from+(target-from)*travel, -Math.sin(Math.PI*t)*4, initialTilt*(1-rise) - Math.sin(Math.PI*t)*2);
       }, () => {
-        callbackRef.current?.();
-        reset();
+        try { callbackRef.current?.(); } finally { reset(); }
       });
     };
-    const isExcluded = (target: EventTarget | null) => target instanceof Element && !!target.closest('input, textarea, select, [contenteditable=true], [role=dialog], .baemin-menu-tabs, .baemin-store-list, .baemin-deal-list');
+    const isExcluded = (target: EventTarget | null) => {
+      if (!(target instanceof Element)) return false;
+      // Allow a dialog's own scroll area; block touches from another dialog,
+      // nested scrolling lists, horizontal carousels and editable fields.
+      if (target.closest('input, textarea, select, [contenteditable=true], .baemin-menu-tabs, .baemin-store-list, .baemin-deal-list, .dormitory-scroll')) return true;
+      if (target.closest('[role=dialog]') !== scroller.closest('[role=dialog]')) return true;
+      const nestedScroller = target.closest('.campus-refresh-scroll');
+      return !!nestedScroller && nestedScroller !== scroller;
+    };
     const begin = (event: TouchEvent) => {
       if (busy || event.touches.length !== 1 || scroller.scrollTop > 1 || scroller.closest('[inert]') || isExcluded(event.target)) { start = null; return; }
       const touch = event.touches[0];
@@ -1623,7 +1644,7 @@ function CampusDashboard({ dormitory }: { dormitory: string }) {
   return (
     <>
     <main inert={returnOpen || rankingOpen || chatOpen || loungeOpen || gameOpen} className="app-page-scroll app-scrollbar campus-refresh-scroll bg-white pb-4">
-      <CampusPullRefresh disabled={!!(returnOpen || rankingOpen || chatOpen || loungeOpen || gameOpen || notice || editingMotto || search)} onRefresh={() => setMotto(readCampusStorage("green-campus-motto", "1위를 향해 아자아자!"))} />
+      <CampusPullRefresh disabled={!!(returnOpen || rankingOpen || chatOpen || loungeOpen || gameOpen || notice || editingMotto)} onRefresh={() => setMotto(readCampusStorage("green-campus-motto", "1위를 향해 아자아자!"))} />
       <div className="mx-auto w-full max-w-[480px] pt-[var(--app-top)]">
         <header className="mx-[8%] flex h-10 items-center justify-between">
           <div className="flex items-center gap-1">
@@ -1741,15 +1762,10 @@ export default function App() {
   const [dormitory, setDormitory] = useState(() => readCampusStorage("green-campus-dormitory"));
 
   const homeSearchRef = useRef<HTMLInputElement>(null);
-  // Always show the original onboarding sequence when entering from Home.
-  // Keep stored profile data intact until the user confirms a new setup.
+  // Login belongs to this mounted App, not localStorage. A document reload starts
+  // at intro; returning from Home after completing onboarding keeps dashboard.
   const navigateTab = (label: string) => {
     if (label === activeTab) return;
-    if (label === "그린캠퍼스") {
-      setCampusView("intro");
-      setAlreadyVerified(false);
-      setDormitory("");
-    }
     setActiveTab(label);
   };
   const isHomeSearching = normalizeHomeSearch(query).length > 0;
@@ -1807,7 +1823,7 @@ export default function App() {
         )
       ) : (
         <div className="app-page-scroll app-scrollbar campus-refresh-scroll baemin-home">
-          <CampusPullRefresh disabled={isHomeSearching} />
+          <CampusPullRefresh />
           <header className="baemin-hero">
             <div className="baemin-header-row">
               <button type="button" className="baemin-location">기숙사 <ChevronDown size={14} fill="currentColor" strokeWidth={2.5} /></button>
