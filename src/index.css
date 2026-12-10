@@ -1,0 +1,199 @@
+@import url("https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap");
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Campus Hanna Eleven";
+  src: local("BM HANNA 11yrs old"),
+       local("BM HANNA 11yrs old OTF"),
+       local("BMHANNA11yrsold"),
+       url("https://db.onlinewebfonts.com/t/8914c48bb6cbcf51c389da71e776340d.woff2") format("woff2"),
+       url("https://db.onlinewebfonts.com/t/8914c48bb6cbcf51c389da71e776340d.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: "Inter:Medium Italic";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Inter:Semi Bold";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Noto Sans KR:Medium";
+  src: url("https://static.figma.com/font/NotoSansKR-VF_2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@layer base {
+  html {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    scrollbar-gutter: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    width: 100%;
+    min-height: 100%;
+    min-width: 320px;
+    height: 100%;
+    overflow: hidden;
+    background: #f5f6f7;
+    font-family: Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", Inter, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100dvh;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .campus-display {
+    font-family:
+      "BM HANNA 11yrs old OTF", "BM HANNA 11yrs old", "BM HANNA 11yrs old:Regular",
+      "Black Han Sans", "Noto Sans KR:Medium", sans-serif;
+    font-weight: 400;
+  }
+
+  .campus-step-number {
+    font-family: "Inter:Semi Bold", Inter, sans-serif;
+  }
+
+  .campus-step-label {
+    font-family: "Noto Sans KR:Medium", "Noto Sans KR", sans-serif;
+    font-style: normal;
+  }
+
+  .header-action {
+    position: relative;
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border-radius: 9999px;
+    color: #17191b;
+    transition: background-color 160ms ease;
+  }
+
+  .header-action:hover {
+    background: rgb(255 255 255 / 70%);
+  }
+
+  .coupon-card {
+    position: absolute;
+    left: 8px;
+    top: 14px;
+    display: grid;
+    width: 79px;
+    height: 54px;
+    place-items: center;
+    border: 2px solid #772be0;
+    border-radius: 5px;
+    background: linear-gradient(145deg, #bb83ff 0%, #7f31ed 58%, #bd82ff 100%);
+    color: white;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    transform: rotate(-8deg);
+    box-shadow:
+      inset 0 0 0 2px rgb(255 255 255 / 45%),
+      0 4px 8px rgb(84 24 171 / 22%);
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Green Campus introduction: use a dedicated full webfont for both copy blocks. */
+@font-face {
+  font-family: "GreenCampusHanna11";
+  src: local("BM HANNA 11yrs old"),
+       local("BM HANNA 11yrs old OTF"),
+       local("BMHANNA11yrsold"),
+       url("https://cdn.jsdelivr.net/gh/webdesignfarm/font/BMHanna11yrs.woff2") format("woff2"),
+       url("https://cdn.jsdelivr.net/gh/sweetherofonts/fontshero_pack1/bmhanna11/bmhanna11-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.campus-hanna-copy,
+.campus-hanna-copy * {
+  font-family: "GreenCampusHanna11", "BM HANNA 11yrs old", "BM HANNA 11yrs old OTF", "BM HANNA 11yrs old:Regular", "Campus Hanna Eleven", "Black Han Sans", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+}
+
+/* One viewport-aligned scroll area per main screen, above the fixed navigation. */
+.app-page-scroll {
+  position: fixed;
+  inset: 0 0 calc(55px + max(10px, env(safe-area-inset-bottom))) 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  direction: ltr;
+}
+
+/* Thin, muted scrollbars; native scrolling and touch gestures remain enabled. */
+.app-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.app-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.app-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.19);
+  border-radius: 999px;
+}
+.app-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.32);
+}
+.app-scrollbar::-webkit-scrollbar-button {
+  display: none;
+}
+.app-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .app-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.19) transparent;
+  }
+}
+
+/* Keep the mobile prototype centered when opened on desktop. */
+@media (min-width: 481px) {
+  body { background: #e9eeed; }
+  #root { width: 100%; max-width: 480px; height: 100dvh; margin: 0 auto; position: relative; transform: translateZ(0); overflow: hidden; box-shadow: 0 0 28px rgb(0 0 0 / 10%); }
+}
