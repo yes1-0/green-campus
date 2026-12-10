@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import refreshRideImage from "./assets/refresh/ride.png";
 import refreshBoostImage from "./assets/refresh/boost.png";
 import {
@@ -130,6 +130,16 @@ const campusSteps = [
   },
 ];
 
+function CampusBrandHeader({ children, className = "" }: { children?: ReactNode; className?: string }) {
+  return <div className={`campus-brand-header ${className}`}>
+    <div className="campus-brand-logo" aria-label="그린캠퍼스">
+      <span className="campus-display">그린캠퍼스</span>
+      <img src={campusDashboardImages.sprout} alt="" draggable={false}/>
+    </div>
+    {children && <div className="campus-brand-actions">{children}</div>}
+  </div>;
+}
+
 function GreenCampusScreen({
   onConfirm,
   onSkip,
@@ -145,21 +155,7 @@ function GreenCampusScreen({
       }}
       className="campus-no-refresh-scroll campus-intro app-page-scroll app-scrollbar bg-white pb-6 pl-[max(12px,env(safe-area-inset-left))] pr-[max(12px,env(safe-area-inset-right))] pt-[var(--app-top)]"
     >
-      <div className="flex items-center gap-1.5 px-1">
-        <h1
-          style={{ fontFamily: '"Campus Hanna Eleven", "BM HANNA 11yrs old OTF", "BM HANNA 11yrs old", "BM HANNA 11yrs old:Regular", "Black Han Sans", sans-serif', fontWeight: 400, fontStyle: "normal", backgroundColor: "rgb(255, 255, 255)" }}
-          className="campus-display text-[21.404px] leading-none text-[#1aa861]"
-        >
-          그린캠퍼스
-        </h1>
-        <div className="relative h-[28.253px] w-[34.773px] overflow-hidden bg-[rgb(255,_255,_255)]">
-          <img
-            src="./assets/d2efe.png"
-            alt=""
-            className="pointer-events-none absolute h-[300.52%] w-[267.19%] max-w-none bottom-[-22px] right-[-39px] left-[-31px] top-[-22px]"
-          />
-        </div>
-      </div>
+      <CampusBrandHeader className="campus-brand-inset-setup" />
 
       <section className="-ml-2 mt-5 flex min-h-[105px] items-center justify-between gap-3 pr-2">
         <div className="grid h-[105px] w-[152px] shrink-0 place-items-center overflow-hidden">
@@ -275,14 +271,9 @@ function StudentVerificationScreen({
 
   return (
     <main className="campus-no-refresh-scroll campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="학생증 확인 닫기"
-        className="setup-close grid size-10 shrink-0 place-items-center text-[#202427]"
-      >
-        <X size={31} strokeWidth={2.2} />
-      </button>
+      <CampusBrandHeader className="campus-brand-inset-setup">
+        <button type="button" onClick={onClose} aria-label="학생증 확인 닫기" className="grid size-9 shrink-0 place-items-center text-[#202427]"><X size={27} strokeWidth={2}/></button>
+      </CampusBrandHeader>
 
       <div className="setup-steps mx-auto flex w-[208px] shrink-0 items-center">
         {[1, 2, 3].map((step, index) => (
@@ -374,14 +365,9 @@ function DormitorySetupScreen({
 
   return (
     <main className="campus-no-refresh-scroll campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="기숙사 설정 닫기"
-        className="setup-close grid size-10 shrink-0 place-items-center text-[#202427]"
-      >
-        <X size={31} strokeWidth={2.2} />
-      </button>
+      <CampusBrandHeader className="campus-brand-inset-setup">
+        <button type="button" onClick={onClose} aria-label="기숙사 설정 닫기" className="grid size-9 shrink-0 place-items-center text-[#202427]"><X size={27} strokeWidth={2}/></button>
+      </CampusBrandHeader>
 
       <div className="setup-steps mx-auto flex w-[208px] shrink-0 items-center">
         {[1, 2, 3].map((step, index) => (
@@ -510,14 +496,9 @@ function ProfileSetupScreen({
 
   return (
     <main className="campus-no-refresh-scroll campus-setup app-scrollbar fixed inset-0 overflow-y-auto overflow-x-hidden bg-white">
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="프로필 설정 닫기"
-        className="setup-close grid size-10 shrink-0 place-items-center text-[#202427]"
-      >
-        <X size={31} strokeWidth={2.2} />
-      </button>
+      <CampusBrandHeader className="campus-brand-inset-setup">
+        <button type="button" onClick={onClose} aria-label="프로필 설정 닫기" className="grid size-9 shrink-0 place-items-center text-[#202427]"><X size={27} strokeWidth={2}/></button>
+      </CampusBrandHeader>
 
       <div className="setup-steps mx-auto flex w-[208px] shrink-0 items-center">
         {[1, 2, 3].map((step, index) => (
@@ -640,9 +621,9 @@ function CampusReturnScreen({ dormitory, time, onClose }: { dormitory: string; t
     <section role="dialog" aria-modal="true" aria-label="다회용기 반납하기" className="campus-refresh-scroll app-scrollbar fixed inset-0 z-[60] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#f2f5f4] text-black" style={{ scrollbarGutter: "stable" }}>
       <CampusPullRefresh />
       <div className="mx-auto min-h-full w-full max-w-[480px] pb-[max(54px,env(safe-area-inset-bottom))]">
-        <header className="relative flex items-center justify-center px-12 pt-[var(--app-top)]">
-          <button type="button" autoFocus onClick={onClose} aria-label="반납 화면 닫기" className="absolute left-[5%] top-[calc(var(--app-top)_-_7px)] grid size-9 place-items-center text-[#222]"><X size={26} strokeWidth={1.9}/></button>
-          <h1 className="campus-display text-center text-[17px] leading-tight">다회용기 반납하기</h1>
+        <header className="pt-[var(--app-top)]">
+          <CampusBrandHeader><button type="button" autoFocus onClick={onClose} aria-label="반납 화면 닫기" className="grid size-9 place-items-center text-[#222]"><X size={27} strokeWidth={2}/></button></CampusBrandHeader>
+          <h1 className="campus-display mt-2 text-center text-[17px] leading-tight">다회용기 반납하기</h1>
         </header>
         <p className="mt-6 px-[5%] pb-2.5 text-[13px] leading-snug">{nickname}님, 오늘도 맛있는 식사 하셨나요?</p>
         <section aria-label="반납 남은 시간" className="mx-[2%] grid min-h-[145px] grid-cols-[32%_1fr] items-center gap-[4%] bg-gradient-to-b from-[#ffe4eb] to-[#faf9f9] px-[5%] py-5 shadow-[0_2px_4px_rgba(0,0,0,0.12)]">
@@ -708,7 +689,7 @@ function CampusReturnCompleteScreen({ onClose }: { onClose: () => void }) {
   return (
     <section role="dialog" aria-modal="true" aria-label="다회용기 반납 완료" className="campus-no-refresh-scroll app-scrollbar fixed inset-0 z-[60] overflow-x-hidden overflow-y-auto overscroll-contain text-black" style={{ background: "linear-gradient(180deg,#75ffda 0%,#b0ffea 55%,#e0fff8 100%)" }}>
       <div className="return-complete-layout relative mx-auto flex min-h-full w-full max-w-[480px] flex-col items-center">
-        <button type="button" autoFocus onClick={onClose} aria-label="반납 완료 화면 닫기" className="self-start ml-[6%] z-10 grid size-9 shrink-0 place-items-center text-[#222]"><X size={26} strokeWidth={1.9}/></button>
+        <CampusBrandHeader><button type="button" autoFocus onClick={onClose} aria-label="반납 완료 화면 닫기" className="grid size-9 shrink-0 place-items-center text-[#222]"><X size={27} strokeWidth={2}/></button></CampusBrandHeader>
         <div className="return-complete-heading flex w-full shrink-0 flex-col items-center px-4 text-center">
           <div className="relative flex h-[clamp(52px,10vh,80px)] w-full items-end justify-center" style={{fontSize:"clamp(24px,6.5vw,32px)",fontWeight:800,lineHeight:1}}>
             {[0,1].map(index => {
@@ -765,10 +746,8 @@ function CampusRankingScreen({ motto, setMotto, onClose, onOrder }: { motto: str
     <section role="dialog" aria-modal="true" aria-label="그린캠퍼스 랭킹" className="campus-refresh-scroll app-scrollbar fixed inset-0 z-[60] overflow-x-hidden overflow-y-auto overscroll-contain text-black" style={{ background: "linear-gradient(180deg,#ffffff 0%,#e0fff8 32%,#baffef 100%)", scrollbarGutter: "stable" }}>
       <CampusPullRefresh disabled={editing} />
       <div className="mx-auto min-h-full w-full max-w-[480px] px-[4.5%] pb-[max(32px,env(safe-area-inset-bottom))] pt-[var(--app-top)]" style={{ paddingInline: "min(4.5vw, 22px)" }}>
-        <header className="flex items-center gap-2 px-1.5">
-          <button type="button" autoFocus aria-label="랭킹 화면 닫기" onClick={onClose} className="grid size-8 shrink-0 place-items-center text-[#202427]"><X size={27} strokeWidth={2}/></button>
-          <h1 className="campus-display text-[20px] leading-none text-[#13a65e]">그린캠퍼스</h1>
-          <img src={campusDashboardImages.sprout} alt="" className="h-[17px] w-[19px] object-contain"/>
+        <header className="campus-brand-inset-ranking">
+          <CampusBrandHeader><button type="button" autoFocus aria-label="랭킹 화면 닫기" onClick={onClose} className="grid size-9 shrink-0 place-items-center text-[#202427]"><X size={27} strokeWidth={2}/></button></CampusBrandHeader>
         </header>
         <p className="mt-4 px-5 pb-2 text-[13px]">다회용기 주문하고 커피차 받자! ☕</p>
         <section className="relative isolate flex min-h-[145px] overflow-hidden rounded-[12px] bg-[#010a08] text-white shadow-[0_2px_4px_rgba(0,0,0,.24)]" style={{ aspectRatio: "2.48" }}>
@@ -847,9 +826,11 @@ function CampusTogetherRoomDetail({ room, joined, onJoin, onClose }: { room: Cam
   return (
     <section role="dialog" aria-modal="true" aria-label="공동 배달 모집방 상세" className="fixed inset-0 z-[70] overflow-hidden bg-white text-black">
       <div className="mx-auto flex h-full w-full max-w-[480px] flex-col bg-white">
-        <header className="flex shrink-0 items-center justify-between px-[6%]" style={{ paddingTop: "var(--app-top)" }}>
-          <button type="button" aria-label="모집방 상세 닫기" onClick={onClose} className="grid size-8 place-items-center text-[#292929]"><X size={27} strokeWidth={1.8}/></button>
-          <button type="button" aria-label="모집방 정보 공유하기" onClick={shareRoom} className="grid size-8 place-items-center text-[#292929]"><Share size={25} strokeWidth={1.8}/></button>
+        <header className="shrink-0 pt-[var(--app-top)]">
+          <CampusBrandHeader>
+            <button type="button" aria-label="모집방 정보 공유하기" onClick={shareRoom} className="grid size-9 place-items-center text-[#292929]"><Share size={25} strokeWidth={1.8}/></button>
+            <button type="button" aria-label="모집방 상세 닫기" onClick={onClose} className="grid size-9 place-items-center text-[#292929]"><X size={27} strokeWidth={2}/></button>
+          </CampusBrandHeader>
         </header>
         <div className="campus-refresh-scroll app-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-[5%] pb-6 pt-[10px]" style={{ scrollbarGutter: "stable" }}>
           <CampusPullRefresh transparent />
@@ -879,10 +860,11 @@ function CampusTogetherRoomDetail({ room, joined, onJoin, onClose }: { room: Cam
 const campusRoomChatFace = "data:image/webp;base64,UklGRooDAABXRUJQVlA4IH4DAADQFACdASpFAEUAPiEMhEGhho8fjgYAgSzgGCLEGWa0t/TbcXno9NJ3pORZk/3mjeVr6c9gU1bcgiOZQlfEeVfQZks1hOBv7Cp3rELaGU+cfa/3ZyR0Q+ltAAWNj+WNMoGRlSiZstupIlDJrkWbE7kNGu2c2+WTc+oU2aEc/3V1AvfAuX6q6nmIYWITbDYURcsQDIuDZ6zpp6lnVJwXGlBNXUrre3NgzjL//JlZblJgAP7//pQkXbxICzZP5POhSyGwuovxDmgkltv3tA23XzKG0FC7SQX+PiDg2oS0jr6LNvWXKhpzNmVG7bpcDGf9HODiQEYB6OJHB/pullWhHxFrcQRaNJzJOXRNrMDeWJN3sPjpJeSyzAz1QBSXPVnuWsMTYvloJdrmToczwtiPfrsKtK9oDLVcznYxFsHgN3JkUWw8dzEob83s+CkALKTeDIPI3qIG7ZXovwO3zOfbjpGLoZeIArDl8SbJmK4PCVBlymheg9nr9Pf9DrxkfLd8IlWVOd+THsYYkqje1h4bCmGHyoJcmEsFlHg/vsp1tcFf1tL3+9pRFeI5XzeuHL/9+RoQU/6nLa6NwH+cv9lOvf/Z2/JK5vNpMhC58M4IoDtanGF7+wTAcfEbB9NB9v15l+UXn+Fq5ROrusFgVuE+5oZikLk6sXMbZ4Zj/5VwyRuC9PQipJ4PaIlFT7rxeCp33nLMRgtU8V5NmaZ6XeurA16qmT7bjI7c0Il2/eKzlG/iWc/sH2apWp0A56wL+xrYySUSk7Sm296HfgQmNwTaRFSTN91EAI+s0RVs6h94+KsI59ay4nIJVngMr6NgQ0cfqRUDzETnAH2tbsAoHhv0k5LWOT3yM71Ol+qrf7FYTTS2rpg9dEgrzmKHW151rzvpMK2wDVrX5cOWeBZ5bdmx0Sv/odfwHF+bX3FdYVAi3oi2vNsznu9X94QnbwUz/f7af3mKH906PUA8mGU+8MvFxSZAKsK/s2/s2msdQ8tfjqYWrtArSKfldwCJhEBRgXolnWJSty0y2GOESif3/wCuSUH1X8QP8IAase/VOChpaKRw0bJv1nuzQ5AYbj7cUtgcfZyikhMkWp+A7PlKfptHFaEUtvxtuvOUeudg6bSxGbsOm7TDkRU4OR+N8J2nbF7l4iCIWIYIsHnWk+xiiPcQhGK+cxwHGQD66RiO8gAAAAA=";
 const campusRoomChatSticker = "data:image/webp;base64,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";
 type CampusRoomMessage = { kind: "text" | "image"; content: string; time: string };
-function CampusTogetherRoomChat({ room, onBack }: { room: CampusTogetherRoom; onBack: () => void }) {
+function CampusTogetherRoomChat({ room, onBack, onLeave }: { room: CampusTogetherRoom; onBack: () => void; onLeave: () => void }) {
   const storageKey = `green-campus-room-chat-${room.title}`;
   const [draft, setDraft] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [confirmLeave, setConfirmLeave] = useState(false);
   const [attachmentNotice, setAttachmentNotice] = useState("");
   const [messages, setMessages] = useState<CampusRoomMessage[]>(() => {
     try {
@@ -930,11 +912,25 @@ function CampusTogetherRoomChat({ room, onBack }: { room: CampusTogetherRoom; on
   return (
     <section role="dialog" aria-modal="true" aria-label={room.title} className="fixed inset-0 z-[70] overflow-hidden bg-white text-black">
       <div className="relative mx-auto flex h-full w-full max-w-[480px] flex-col bg-white">
-        <header className="relative flex shrink-0 items-center justify-between gap-3 px-[5%] pb-3" style={{ paddingTop: "var(--app-top)" }}>
-          <button type="button" aria-label="채팅방 뒤로가기" onClick={onBack} className="grid size-8 shrink-0 place-items-center"><ChevronLeft size={28} strokeWidth={1.8}/></button>
-          <h1 className="campus-display min-w-0 flex-1 break-keep text-center text-[16px] leading-tight">{room.title}</h1>
-          <button type="button" aria-label="채팅방 메뉴" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)} className="grid size-8 shrink-0 place-items-center"><Menu size={26} strokeWidth={1.8}/></button>
-          {menuOpen && <div className="absolute right-[5%] top-full z-20 min-w-[160px] rounded-xl border border-[#eee] bg-white p-4 text-[13px] shadow-lg"><p className="font-bold">채팅방 정보</p><p className="mt-2 text-[#666]">{room.dormitory}</p><p className="mt-1 text-[#666]">참여 인원 {room.current}/{room.capacity}명</p><button type="button" onClick={() => setMenuOpen(false)} className="mt-3 w-full rounded-lg bg-[#f4f4f4] py-2">닫기</button></div>}
+        <header className="relative shrink-0 pt-[var(--app-top)] pb-2">
+          <CampusBrandHeader>
+            <button type="button" aria-label="채팅방 메뉴" aria-expanded={menuOpen} onClick={() => { setConfirmLeave(false); setMenuOpen(open => !open); }} className="grid size-9 shrink-0 place-items-center"><Menu size={26} strokeWidth={1.8}/></button>
+          </CampusBrandHeader>
+          <div className="relative flex min-h-9 items-center justify-center px-12">
+            <button type="button" aria-label="채팅방 뒤로가기" onClick={onBack} className="absolute left-[5%] grid size-8 shrink-0 place-items-center"><ChevronLeft size={28} strokeWidth={1.8}/></button>
+            <h1 className="campus-display min-w-0 break-keep text-center text-[16px] leading-tight">{room.title}</h1>
+          </div>
+          {menuOpen && <div className="absolute right-6 top-[calc(var(--app-top)+40px)] z-20 w-[200px] max-w-[calc(100%-48px)] rounded-xl border border-[#eee] bg-white p-4 text-[13px] shadow-lg">
+            {confirmLeave ? <>
+              <p className="font-bold">채팅방에서 나갈까요?</p>
+              <p className="mt-2 text-[#666]">나간 뒤 다시 참여할 수 있어요.</p>
+              <div className="mt-4 flex gap-2"><button type="button" onClick={() => setConfirmLeave(false)} className="flex-1 rounded-lg bg-[#f4f4f4] py-2">취소</button><button type="button" onClick={onLeave} className="flex-1 rounded-lg bg-[#e84a4a] py-2 font-semibold text-white">나가기</button></div>
+            </> : <>
+              <p className="font-bold">채팅방 정보</p><p className="mt-2 text-[#666]">{room.dormitory}</p><p className="mt-1 text-[#666]">참여 인원 {room.current}/{room.capacity}명</p>
+              <button type="button" onClick={() => setConfirmLeave(true)} className="mt-3 w-full rounded-lg border border-[#f1cccc] py-2 font-semibold text-[#d43d3d]">채팅방 나가기</button>
+              <button type="button" onClick={() => setMenuOpen(false)} className="mt-2 w-full rounded-lg bg-[#f4f4f4] py-2">닫기</button>
+            </>}
+          </div>}
         </header>
         <div ref={list} role="log" aria-live="polite" aria-label="공동 배달 채팅 메시지" className="campus-refresh-scroll app-scrollbar min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-[2.5%] pb-4 pt-[30px]" style={{ scrollbarGutter: "stable" }}>
           <CampusPullRefresh transparent disabled={menuOpen} />
@@ -985,6 +981,15 @@ function CampusChatScreen({ onClose }: { onClose: () => void }) {
     if (!alreadyJoined) setJoinedRooms(current => current.includes(selectedRoom.title) ? current : [...current, selectedRoom.title]);
     setRoomChatOpen(true);
   };
+  const leaveRoom = () => {
+    if (!selectedRoom) return;
+    const nextRooms = joinedRooms.filter(title => title !== selectedRoom.title);
+    setJoinedRooms(nextRooms);
+    writeCampusStorage("green-campus-joined-rooms", JSON.stringify(nextRooms));
+    setRoomChatOpen(false);
+    setRoomIndex(null);
+    setTab("together");
+  };
   useEffect(() => { writeCampusStorage("green-campus-joined-rooms", JSON.stringify(joinedRooms)); }, [joinedRooms]);
   const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState<string[]>(() => {
@@ -1019,13 +1024,7 @@ function CampusChatScreen({ onClose }: { onClose: () => void }) {
     <section inert={selectedRoom !== null} aria-hidden={selectedRoom !== null} role="dialog" aria-modal="true" aria-label="그린캠퍼스 채팅" className="fixed inset-0 z-[60] overflow-hidden bg-white text-black">
       <div className="mx-auto flex h-full w-full max-w-[480px] flex-col overflow-hidden">
         <header className="relative flex shrink-0 flex-col bg-white" style={{ height: "clamp(76px,calc(var(--app-height) * .15),130px)", paddingTop: "var(--app-top)" }}>
-          <div style={{ paddingInline: "min(4.5vw, 22px)" }}>
-            <div className="flex items-center gap-2 px-1.5">
-              <button type="button" aria-label="채팅 화면 닫기" onClick={onClose} className="grid size-8 shrink-0 place-items-center text-[#202427]"><X size={27} strokeWidth={2}/></button>
-              <h1 className="campus-display text-[20px] leading-none text-[#13a65e]">그린캠퍼스</h1>
-              <img src={campusDashboardImages.sprout} alt="" className="h-[17px] w-[19px] object-contain"/>
-            </div>
-          </div>
+          <CampusBrandHeader><button type="button" aria-label="채팅 화면 닫기" onClick={onClose} className="grid size-9 shrink-0 place-items-center text-[#202427]"><X size={27} strokeWidth={2}/></button></CampusBrandHeader>
           <img src={campusChatHero} alt="" draggable={false} className="pointer-events-none absolute right-[11%] bottom-2 w-[15%] max-w-[64px] select-none object-contain"/>
         </header>
         <div role="tablist" aria-label="채팅 메뉴" className="relative z-10 grid shrink-0 grid-cols-2 text-[13px] font-bold">
@@ -1082,7 +1081,7 @@ function CampusChatScreen({ onClose }: { onClose: () => void }) {
         </div>
       </div>
     </section>
-    {selectedRoom && (roomChatOpen ? <CampusTogetherRoomChat key={selectedRoom.title} room={selectedRoom} onBack={() => { setRoomChatOpen(false); setRoomIndex(null); }}/> : <CampusTogetherRoomDetail key={selectedRoom.title} room={selectedRoom} joined={joinedRooms.includes(selectedRoom.title)} onJoin={joinRoom} onClose={() => setRoomIndex(null)}/>)}
+    {selectedRoom && (roomChatOpen ? <CampusTogetherRoomChat key={selectedRoom.title} room={selectedRoom} onLeave={leaveRoom} onBack={() => { setRoomChatOpen(false); setRoomIndex(null); }}/> : <CampusTogetherRoomDetail key={selectedRoom.title} room={selectedRoom} joined={joinedRooms.includes(selectedRoom.title)} onJoin={joinRoom} onClose={() => setRoomIndex(null)}/>)}
     </>
   );
 }
@@ -1139,10 +1138,7 @@ function CampusLoungeScreen({ dormitory, onClose }: { dormitory: string; onClose
     <section role="dialog" aria-modal="true" aria-label={`${dormName} 휴게실 현황`} className="fixed inset-0 z-[60] overflow-hidden bg-white text-black">
       <div className="relative mx-auto flex h-full w-full max-w-[480px] flex-col overflow-hidden bg-white">
         <header className="shrink-0 bg-white px-[7%] pb-3.5 pt-[var(--app-top)]">
-          <div className="flex items-center gap-1.5">
-            <h1 className="campus-display text-[24px] leading-none text-[#13a65e]">그린캠퍼스</h1>
-            <img src={campusDashboardImages.sprout} alt="" className="h-[25px] w-[29px] object-contain" />
-          </div>
+          <CampusBrandHeader className="campus-brand-inset-seven" />
           <div className="relative mt-5 flex h-8 items-center justify-center">
             <button type="button" autoFocus aria-label="그린캠퍼스 홈으로 돌아가기" onClick={onClose} className="absolute -left-1 grid size-9 place-items-center"><ChevronLeft size={28} strokeWidth={2.3}/></button>
             <h2 className="campus-display px-9 text-center text-[17px] leading-tight">{dormName} 휴게실</h2>
@@ -1428,7 +1424,7 @@ function CampusMenuGameScreen({ dormitory, onClose, onOrder }: { dormitory: stri
   return <section role="dialog" aria-modal="true" aria-label="오늘의 추천메뉴 뽑기" className="fixed inset-0 z-[60] overflow-hidden bg-white">
     <div className="relative mx-auto flex h-full w-full max-w-[480px] flex-col overflow-hidden text-white" style={{background:"linear-gradient(180deg,#62d8cf 0%,#65d9d0 52%,#a7e9e3 78%,#f7fbfb 100%)"}}>
       <header className="relative z-10 shrink-0 px-[7%] pt-[var(--app-top)]">
-        <div className="flex items-center gap-1.5"><h1 className="campus-display text-[24px] leading-none text-[#13a65e]">그린캠퍼스</h1><img src={campusDashboardImages.sprout} alt="" className="h-[25px] w-[29px] object-contain"/></div>
+        <CampusBrandHeader className="campus-brand-inset-seven" />
         <div className="relative mt-5 flex h-8 items-center justify-center"><button type="button" aria-label="뒤로가기" onClick={back} className="absolute -left-1 grid size-9 place-items-center"><ChevronLeft size={28} strokeWidth={2.3}/></button><h2 className="campus-display px-9 text-center text-[17px] leading-tight">{filling ? "추천메뉴 채우기" : "오늘의 추천메뉴 뽑기"}</h2></div>
       </header>
       <div ref={gameScrollRef} className="campus-no-refresh-scroll campus-game-scroll app-scrollbar relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain" style={{scrollbarGutter:"stable"}}>
@@ -1642,17 +1638,13 @@ function CampusDashboard({ dormitory }: { dormitory: string }) {
     <main inert={returnOpen || rankingOpen || chatOpen || loungeOpen || gameOpen} className="app-page-scroll app-scrollbar campus-refresh-scroll bg-white pb-4">
       <CampusPullRefresh disabled={!!(returnOpen || rankingOpen || chatOpen || loungeOpen || gameOpen || notice || editingMotto)} onRefresh={() => setMotto(readCampusStorage("green-campus-motto", "1위를 향해 아자아자!"))} />
       <div className="mx-auto w-full max-w-[480px] pt-[var(--app-top)]">
-        <header className="mx-[8%] flex h-10 items-center justify-between">
-          <div className="flex items-center gap-1">
-            <h1 className="campus-display text-[20px] leading-none text-[#13a65e]">그린캠퍼스</h1>
-            <img src={campusDashboardImages.sprout} alt="" className="h-[17px] w-[19px] object-contain" />
-          </div>
-          <div className="flex items-center gap-3">
+        <header>
+          <CampusBrandHeader>
             <button type="button" aria-label="알림" onClick={() => showPlaceholder("알림")} className="campus-lift-icon relative grid size-8 place-items-center text-[#25292a]">
               <Bell size={23} strokeWidth={1.8} /><span className="absolute right-0 top-0 size-1.5 rounded-full bg-[#ed3998]" />
             </button>
             <button type="button" aria-label="장바구니" onClick={() => showPlaceholder("장바구니")} className="campus-lift-icon grid size-8 place-items-center text-[#25292a]"><ShoppingCart size={23} strokeWidth={1.8}/></button>
-          </div>
+          </CampusBrandHeader>
         </header>
         <section className="mx-[8%] mt-2 flex min-h-[104px] items-center gap-[3%] rounded-[22px] bg-[#e6fff8] p-[7px]">
           <img src={campusDashboardImages.school} alt="중앙대학교 학교 프레임" className="w-[29%] shrink-0 object-contain" />

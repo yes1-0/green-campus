@@ -349,3 +349,14 @@ html, body { overscroll-behavior-y: none; }
 .campus-pull-refresh.campus-pull-refresh-transparent { background: transparent; }
 /* These screens still scroll normally without triggering pull-to-refresh. */
 .campus-no-refresh-scroll { overscroll-behavior-y: none; }
+
+
+/* One brand row for all Green Campus screens. All parents already supply --app-top. */
+.campus-brand-header { box-sizing: border-box; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; align-self:stretch; min-height:40px; height:40px; padding-inline:24px; gap:8px; }
+.campus-brand-logo { display:flex; align-items:center; gap:4px; flex-shrink:0; white-space:nowrap; color:#13a65e; }
+.campus-brand-logo .campus-display { font-family:"Campus Hanna Eleven","BM HANNA 11yrs old OTF","BM HANNA 11yrs old","Black Han Sans",sans-serif; font-weight:400; font-size:20px; line-height:1; }
+.campus-brand-logo img { display:block; width:19px; height:17px; object-fit:contain; flex-shrink:0; }
+.campus-brand-actions { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.campus-brand-inset-setup { margin-left:calc(-1 * max(12px, env(safe-area-inset-left, 0px))); margin-right:calc(-1 * max(12px, env(safe-area-inset-right, 0px))); }
+.campus-brand-inset-ranking { margin-inline:calc(-1 * min(4.5vw, 22px)); }
+.campus-brand-inset-seven { margin-inline:-8.1395348837%; /* undo 7% parent padding on each side */ }
