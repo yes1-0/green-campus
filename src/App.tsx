@@ -131,11 +131,9 @@ const campusSteps = [
 function GreenCampusScreen({
   onConfirm,
   onSkip,
-  isReturning,
 }: {
   onConfirm: () => void;
   onSkip: () => void;
-  isReturning: boolean;
 }) {
   return (
     <main
@@ -242,7 +240,7 @@ function GreenCampusScreen({
           onClick={onConfirm}
           className="campus-display h-[43px] w-[167px] rounded-full bg-[#292929] text-[14px] leading-none text-white"
         >
-          {isReturning ? "로그인하기" : "확인"}
+          확인
         </button>
         <button style={{ fontFamily: "\"BM HANNA 11yrs old\"" }}
           type="button"
@@ -1743,17 +1741,17 @@ export default function App() {
   const [dormitory, setDormitory] = useState(() => readCampusStorage("green-campus-dormitory"));
 
   const homeSearchRef = useRef<HTMLInputElement>(null);
-  const previousTabRef = useRef(activeTab);
-  useEffect(() => {
-    if (previousTabRef.current !== activeTab) {
-      if (activeTab === "그린캠퍼스") {
-        setDormitory(readCampusStorage("green-campus-dormitory"));
-        setAlreadyVerified(readCampusStorage("green-campus-registered") === "yes");
-        setCampusView("intro");
-      }
-      previousTabRef.current = activeTab;
+  // Always show the original onboarding sequence when entering from Home.
+  // Keep stored profile data intact until the user confirms a new setup.
+  const navigateTab = (label: string) => {
+    if (label === activeTab) return;
+    if (label === "그린캠퍼스") {
+      setCampusView("intro");
+      setAlreadyVerified(false);
+      setDormitory("");
     }
-  }, [activeTab]);
+    setActiveTab(label);
+  };
   const isHomeSearching = normalizeHomeSearch(query).length > 0;
 
   const toggleLiked = (index: number) => {
@@ -1796,17 +1794,10 @@ export default function App() {
           />
         ) : (
           <GreenCampusScreen
-            isReturning={readCampusStorage("green-campus-registered") === "yes"}
             onConfirm={() => {
-              if (readCampusStorage("green-campus-registered") === "yes") {
-                setAlreadyVerified(true);
-                setDormitory(readCampusStorage("green-campus-dormitory"));
-                setCampusView("dashboard");
-              } else {
-                setAlreadyVerified(false);
-                setDormitory("");
-                setCampusView("verification");
-              }
+              setAlreadyVerified(false);
+              setDormitory("");
+              setCampusView("verification");
             }}
             onSkip={() => {
               setCampusView("intro");
@@ -1905,7 +1896,7 @@ export default function App() {
               <button
                 key={label}
                 disabled={!interactive}
-                onClick={interactive ? () => afterIconLift(() => setActiveTab(label)) : undefined}
+                onClick={interactive ? () => afterIconLift(() => navigateTab(label)) : undefined}
                 className={`flex h-full min-w-0 flex-col items-center gap-1 py-1 text-[9px] font-bold disabled:cursor-default sm:text-[11px] ${
                   label === "그린캠퍼스"
                     ? "text-[#16aa62]"
